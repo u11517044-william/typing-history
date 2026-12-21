@@ -336,6 +336,11 @@
   .badge.got .bd { color: var(--txt); }
   .badge.got .bs { color: var(--g2); }
 
+  .mini.freebtn { color: #c4b5fd; border-color: #6d28d9; }
+  .mini.freebtn:hover { background: rgba(196,181,253,.12); color: #ede9fe; border-color: #a78bfa; }
+  .mini.freebtn.on { background: rgba(167,139,250,.18); color: #ede9fe; border-color: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,.5); }
+  .fl.jump:not(.current) { border-style: dashed; border-color: #a78bfa; color: #c4b5fd; }
+  .fl.jump:hover:not(:disabled) { background: rgba(167,139,250,.18); box-shadow: 0 0 10px rgba(167,139,250,.6); }
   .mini.weakbtn { color: #67e8f9; border-color: #0e7490; }
   .mini.weakbtn:hover { background: rgba(103,232,249,.10); color: #cffafe; border-color: #67e8f9; }
   .btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -398,6 +403,7 @@
   <a href="../index.html" class="back-btn">← 返回歷程首頁</a>
   <h1>SIDE-TOWER.EXE <span>// 橫向進擊高塔 Boss 戰</span></h1>
   <div class="navbtns">
+    <button id="freeBtn" class="mini freebtn" type="button" aria-pressed="false">🔒 自由跳關：關</button>
     <button id="weakBtn" class="mini weakbtn" type="button">📊 錯字分析</button>
     <button id="achBtn" class="mini achbtn" type="button">🏆 成就牆 0/8</button>
     <button id="muteBtn" class="mini sound" type="button" aria-pressed="false">🔊 音效開啟</button>
@@ -504,42 +510,162 @@
 (function () {
   'use strict';
 
-  /* ================= 音效（BGM + 音效）================= */
+  /* ================= 音效（Web Audio 即時合成：不需要任何外部音檔）================= */
   var MUTE_KEY = 'sideTowerTyping_muted';
   var muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 
-  function makeAudio(src, vol, loop) {
-    var a = new Audio(src);
-    a.preload = 'auto';
-    a.volume = vol;
-    a.loop = !!loop;
-    a.addEventListener('error', function () { /* 檔案不存在時靜默略過，不影響遊戲 */ });
-    return a;
-  }
-  var bgm = makeAudio('audio/bgm.mp3', 0.35, true);          // 背景音樂（循環）
-  var sfx = {
-    hit:      makeAudio('audio/hit.wav', 0.5),               // 擊中 / 擊退
-    critical: makeAudio('audio/critical.wav', 0.8),          // 完成單字爆擊
-    warning:  makeAudio('audio/warning.wav', 0.7),           // Boss 碰撞扣血
-    achievement: makeAudio('audio/achievement.wav', 0.8)     // 成就解鎖（選用）
-  };
-  var achFileMissing = false;                                // 沒有 achievement.wav 時改用內建提示音
-  sfx.achievement.addEventListener('error', function () { achFileMissing = true; });
+  var SFX_VOL = 0.8, BGM_VOL = 0.22;
+  var actx = null, master = null, sfxBus = null, bgmBus = null, noiseBuf = null;
+  var bgmWanted = false;                                     // 使用者互動 / 開始戰鬥後為 true，取消靜音時據此恢復 BGM
 
-  function safePlay(a) {
-    try { var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  // 建立（或喚醒）AudioContext：瀏覽器規定要在按鍵 / 點擊之後才能真正發聲
+  function ensureCtx() {
+    if (!actx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try { actx = new Ctx(); } catch (e) { return null; }
+      var comp = actx.createDynamicsCompressor();            // 壓縮器：多層音效疊加時避免破音
+      comp.threshold.value = -12; comp.ratio.value = 6;
+      master = actx.createGain();
+      master.gain.value = muted ? 0 : 1;
+      sfxBus = actx.createGain(); sfxBus.gain.value = SFX_VOL;
+      sfxBus.connect(master); master.connect(comp); comp.connect(actx.destination);
+      noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);   // 1 秒白噪音，給打擊聲用
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (actx.state === 'suspended') {
+      try { var p = actx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    return actx;
   }
+
+  // 一個振盪器：頻率從 f0 滑到 f1，音量 快速淡入 → 指數淡出；lp 為低通濾波截止頻率（可省略）
+  function tone(type, f0, f1, t, dur, vol, bus, lp) {
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.012, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    if (lp) {
+      var f = actx.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = lp;
+      o.connect(f); f.connect(g);
+    } else {
+      o.connect(g);
+    }
+    g.connect(bus || sfxBus);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+  // 一小段濾波過的噪音（打擊感、hi-hat）
+  function noise(t, dur, vol, ftype, freq, bus) {
+    var s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter();
+    s.buffer = noiseBuf;
+    f.type = ftype; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(bus || sfxBus);
+    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+  }
+
+  var SFX = {
+    hit: function (t) {                                      // 敲對字母：清脆短促的射擊音
+      tone('triangle', 1500, 520, t, 0.09, 0.16);
+      noise(t, 0.03, 0.05, 'highpass', 5000);
+    },
+    critical: function (t) {                                 // 完成單字爆擊：低頻重擊 + 上行亮音
+      tone('sine', 190, 45, t, 0.24, 0.42);
+      noise(t, 0.16, 0.20, 'bandpass', 1800);
+      [880, 1174.66, 1567.98].forEach(function (f, i) { tone('square', f, f, t + i * 0.045, 0.16, 0.08, null, 5200); });
+      tone('sawtooth', 2600, 700, t, 0.12, 0.05, null, 6000);
+    },
+    wrong: function (t) {                                    // 打錯字：低沉短促的錯誤音
+      tone('sawtooth', 170, 100, t, 0.17, 0.15, null, 650);
+      tone('square', 85, 70, t, 0.17, 0.08, null, 400);
+    },
+    warning: function (t) {                                  // Boss 撞擊水晶：雙音警報 + 低頻震動
+      tone('square', 880, 880, t, 0.09, 0.10, null, 2800);
+      tone('square', 620, 620, t + 0.11, 0.09, 0.10, null, 2800);
+      tone('sine', 95, 45, t, 0.28, 0.34);
+    },
+    achievement: function (t) {                              // 成就解鎖：上行琶音 + 高八度閃光
+      [659.25, 830.61, 987.77, 1318.51].forEach(function (f, i) {
+        tone('triangle', f, f, t + i * 0.09, 0.36, 0.17);
+        tone('sine', f * 2, f * 2, t + i * 0.09, 0.28, 0.05);
+      });
+    },
+    win: function (t) {                                      // 通關勝利：三連號角 + 長和弦
+      [[523.25, 0], [659.25, 0.13], [783.99, 0.26]].forEach(function (n) {
+        tone('square', n[0], n[0], t + n[1], 0.2, 0.09, null, 4000);
+      });
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f) { tone('triangle', f, f, t + 0.4, 0.8, 0.12); });
+    },
+    lose: function (t) {                                     // 挑戰失敗：下行音 + 低沉收尾
+      [[392, 0], [329.63, 0.2], [261.63, 0.4]].forEach(function (n) {
+        tone('sawtooth', n[0], n[0] * 0.97, t + n[1], 0.26, 0.11, null, 1400);
+      });
+      tone('sawtooth', 196, 110, t + 0.62, 0.7, 0.14, null, 900);
+    }
+  };
   function playSfx(name) {
-    if (muted) return;
-    var a = sfx[name];
-    if (!a) return;
-    try { a.currentTime = 0; } catch (e) {}                  // 每次從頭播放，連續打字不卡頓
-    safePlay(a);
+    if (muted || !SFX[name]) return;
+    var c = ensureCtx();
+    if (!c) return;
+    SFX[name](c.currentTime + 0.005);
+  }
+
+  /* ---------- 背景音樂：用排程音符循環（Am – F – C – G，112 BPM）---------- */
+  var BGM_STEP = 60 / 112 / 2;                               // 每一步 = 一個八分音符
+  var BGM_CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];   // MIDI 音高
+  var BGM_BASS = [0, 3, 4, 6];                               // 每小節（8 步）低音出現的位置
+  var BGM_ARP = [0, 1, 2, 1, 0, 1, 2, 1];                    // 琶音依序取和弦的第幾個音
+  var bgm = { on: false, timer: null, step: 0, next: 0 };
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function bgmNote(step, t) {
+    var s = step % 8, ch = BGM_CHORDS[Math.floor(step / 8) % 4], bus = bgmBus;
+    var root = mtof(ch[0] - 12), arp = mtof(ch[BGM_ARP[s]] + 12);
+    if (BGM_BASS.indexOf(s) !== -1) tone('triangle', root, root, t, BGM_STEP * 1.6, 0.34, bus, 500);   // 低音
+    if (s === 0 || s === 4) tone('sine', 120, 45, t, 0.16, 0.34, bus);                                 // 底鼓
+    if (s % 2 === 1) noise(t, 0.04, 0.10, 'highpass', 7000, bus);                                      // 反拍 hi-hat
+    tone('triangle', arp, arp, t, BGM_STEP * 0.9, 0.15, bus, 3000);                                    // 琶音
+  }
+  function bgmSchedule() {
+    if (!bgm.on || !actx) return;
+    if (bgm.next < actx.currentTime) bgm.next = actx.currentTime + 0.05;       // 分頁被節流後追不上時直接跳過，避免一次爆出一堆音
+    while (bgm.next < actx.currentTime + 0.35) {
+      bgmNote(bgm.step, bgm.next);
+      bgm.next += BGM_STEP;
+      bgm.step = (bgm.step + 1) % 32;
+    }
   }
   function startBgm() {
-    if (!muted && bgm.paused) safePlay(bgm);
+    bgmWanted = true;
+    if (muted || bgm.on || document.hidden) return;
+    var c = ensureCtx();
+    if (!c) return;
+    bgmBus = c.createGain(); bgmBus.gain.value = BGM_VOL; bgmBus.connect(master);
+    bgm.on = true; bgm.step = 0; bgm.next = c.currentTime + 0.08;
+    bgmSchedule();
+    bgm.timer = setInterval(bgmSchedule, 100);
   }
+  function stopBgm() {
+    if (!bgm.on) return;
+    bgm.on = false;
+    clearInterval(bgm.timer); bgm.timer = null;
+    var b = bgmBus; bgmBus = null;
+    if (b && actx) {                                         // 快速淡出後把整條 BGM 線路拆掉，已排程的音符也會一起消失
+      b.gain.setTargetAtTime(0, actx.currentTime, 0.03);
+      setTimeout(function () { try { b.disconnect(); } catch (e) {} }, 400);
+    }
+  }
+  document.addEventListener('visibilitychange', function () {   // 切到別的分頁就暫停 BGM，回來再接續
+    if (document.hidden) stopBgm(); else if (bgmWanted) startBgm();
+  });
+
+  /* ---------- 靜音開關 ---------- */
   function updateMuteBtn() {
     var b = document.getElementById('muteBtn');
     b.textContent = muted ? '🔇 靜音' : '🔊 音效開啟';
@@ -549,17 +675,14 @@
   function toggleMute() {
     muted = !muted;
     try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
-    if (muted) {
-      bgm.pause();
-      Object.keys(sfx).forEach(function (k) { sfx[k].pause(); });
-    } else {
-      safePlay(bgm);
-    }
+    if (master && actx) master.gain.setTargetAtTime(muted ? 0 : 1, actx.currentTime, 0.02);   // 立刻切斷尚在發聲的音效
+    if (muted) stopBgm(); else if (bgmWanted) startBgm();
     updateMuteBtn();
     document.getElementById('muteBtn').blur();               // 避免之後按空白鍵誤觸按鈕
   }
-  // 瀏覽器要求使用者互動後才能播放：第一次按鍵或點擊時啟動 BGM
+  // 第一次按鍵或點擊時才建立 AudioContext 並啟動 BGM（符合瀏覽器的自動播放限制）
   function firstGesture() {
+    ensureCtx();
     startBgm();
     document.removeEventListener('keydown', firstGesture);
     document.removeEventListener('pointerdown', firstGesture);
@@ -619,31 +742,6 @@
     return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
-  // 沒有 audio/achievement.wav 時，用 Web Audio 合成一段短短的上行提示音
-  var chimeCtx = null;
-  function chime() {
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!chimeCtx) chimeCtx = new Ctx();
-      if (chimeCtx.state === 'suspended') chimeCtx.resume();
-      [659.25, 830.61, 987.77, 1318.51].forEach(function (f, i) {
-        var o = chimeCtx.createOscillator(), g = chimeCtx.createGain();
-        var t = chimeCtx.currentTime + i * 0.09;
-        o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-        o.connect(g); g.connect(chimeCtx.destination);
-        o.start(t); o.stop(t + 0.4);
-      });
-    } catch (e) {}
-  }
-  function playAchSound() {
-    if (muted) return;
-    if (achFileMissing) chime(); else playSfx('achievement');
-  }
-
   function showToast(a) {
     var box = document.getElementById('toasts');
     var nav = document.querySelector('header.nav');
@@ -662,7 +760,7 @@
     ach.unlocked[id] = Date.now();
     saveAch();
     showToast(a);
-    playAchSound();
+    playSfx('achievement');
     renderAchBtn();
     if (achOpen) renderAch();
     if (id !== 'legend') {                                   // 其餘 7 個全解鎖 → 鍵盤傳奇
@@ -831,6 +929,7 @@
            '<span class="wtip">💡 ' + esc(tipFor(top[0])) + '</span></div>';
   }
   function resultButtons(victory, last, tr) {
+    if (!tr && !canEnter(G.floor + 1)) last = true;            // 下一層還不能進入（沒開自由跳關）就不顯示「前往下一層」
     var h = '';
     if (tr) {
       h += '<button class="btn primary" id="mRetry" type="button">🎯 再練一次</button>' +
@@ -949,6 +1048,46 @@
   $('weakClose').addEventListener('click', closeWeak);
   $('weakTrain').addEventListener('click', startTraining);
   $('weakModal').addEventListener('click', function (e) { if (e.target === this) closeWeak(); });
+
+  /* ================= 自由跳關 ================= */
+  var FREE_KEY = 'sideTowerTyping_freejump';
+  var freeJump = false;
+  try { freeJump = localStorage.getItem(FREE_KEY) === '1'; } catch (e) {}
+
+  // 這一層能不能進入：已解鎖、已擊敗過、目前所在的樓層，或開啟了自由跳關
+  function canEnter(n) {
+    if (n < 1 || n > FLOORS.length) return false;
+    return n <= progress.unlocked || freeJump || progress.cleared.indexOf(n) !== -1 || n === G.floor;
+  }
+  function saveFree() {
+    try { localStorage.setItem(FREE_KEY, freeJump ? '1' : '0'); } catch (e) {}
+  }
+  function renderFreeBtn() {
+    var b = document.getElementById('freeBtn');
+    b.textContent = freeJump ? '🔓 自由跳關：開' : '🔒 自由跳關：關';
+    b.classList.toggle('on', freeJump);
+    b.setAttribute('aria-pressed', freeJump ? 'true' : 'false');
+  }
+  function toggleFree() {
+    freeJump = !freeJump;
+    saveFree();
+    renderFreeBtn();
+    renderTower();
+    document.getElementById('freeBtn').blur();
+  }
+  function resetFree() {
+    freeJump = false;
+    saveFree();
+    renderFreeBtn();
+  }
+  // 擊敗 Boss 後推進解鎖進度。靠自由跳關打贏「還沒解鎖」的樓層時，只記錄該層通關，不會連帶解鎖前面跳過的樓層
+  function advanceUnlock() {
+    if (G.floor > progress.unlocked) return;
+    if (G.floor < FLOORS.length && progress.unlocked < G.floor + 1) progress.unlocked = G.floor + 1;
+    while (progress.unlocked < FLOORS.length && progress.cleared.indexOf(progress.unlocked) !== -1) progress.unlocked++;   // 下一層若早已擊敗過就繼續往後推
+  }
+  document.getElementById('freeBtn').addEventListener('click', toggleFree);
+  renderFreeBtn();
 
   /* ================= 遊戲參數 ================= */
   var BASE_DMG = 10;          // 每敲對一個字母的基礎傷害
@@ -1113,7 +1252,7 @@
 
   /* ================= 載入樓層 ================= */
   function loadFloor(n, training) {
-    if (!training && (n < 1 || n > FLOORS.length || n > progress.unlocked)) return;
+    if (!training && !canEnter(n)) return;                   // 自由跳關開啟時可進入未解鎖的樓層
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     var F = training ? buildTraining() : FLOORS[n - 1];
     if (!F) return;                                          // 特訓需要至少一個錯字紀錄
@@ -1244,13 +1383,15 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'fl';
-      var locked = n > progress.unlocked;
       var cleared = progress.cleared.indexOf(n) !== -1;
+      var locked = !canEnter(n);                                          // 自由跳關開啟時不會鎖定
+      var jump = n > progress.unlocked && !locked && !cleared;            // 未解鎖、未通關，但可以跳關挑戰
       if (n === G.floor) b.classList.add('current');
       if (cleared) b.classList.add('cleared');
+      if (jump) b.classList.add('jump');
       b.disabled = locked;
-      b.title = locked ? '尚未解鎖' : F.name;
-      b.innerHTML = '<span class="ic">' + (locked ? '🔒' : F.icon) + '</span><span>' + n + '</span><small>' + (locked ? '鎖定' : (cleared ? '已擊敗' : '開放')) + '</small>';
+      b.title = locked ? '尚未解鎖' : (jump ? F.name + '（自由跳關）' : F.name);
+      b.innerHTML = '<span class="ic">' + (locked ? '🔒' : F.icon) + '</span><span>' + n + '</span><small>' + (locked ? '鎖定' : (cleared ? '已擊敗' : (jump ? '可跳關' : '開放'))) + '</small>';
       b.addEventListener('click', function () { loadFloor(n); });
       t.appendChild(b);
     });
@@ -1370,6 +1511,7 @@
   function onWrong(k) {
     G.wrong++; G.combo = 0; G.err = true;
     flashKey(k, 'bad');
+    playSfx('wrong');
     updateTarget();
     shake(false);
     setLog('✖ 打錯了！Boss 繼續前進…');
@@ -1451,9 +1593,10 @@
     if (!G.training) {                                       // 特訓不影響進度與成就
       checkWinAchievements();
       if (progress.cleared.indexOf(G.floor) === -1) progress.cleared.push(G.floor);
-      if (G.floor < FLOORS.length && progress.unlocked < G.floor + 1) progress.unlocked = G.floor + 1;
+      advanceUnlock();                                       // 跳關打贏：只記錄通關，不連帶解鎖跳過的樓層
     }
     setLog('🏆 擊敗了 ' + F.name + '！');
+    setTimeout(function () { playSfx('win'); }, 450);          // 稍等爆擊音播完再放勝利音
     setTimeout(function () { $('boss').classList.add('dead'); }, 230);
     setTimeout(function () {
       if (!G.training) saveProgress();
@@ -1468,6 +1611,7 @@
     $('player').classList.add('dead');
     $('crystal').classList.add('dead');
     setLog('💀 水晶被 ' + F.name + ' 摧毀了…');
+    setTimeout(function () { playSfx('lose'); }, 350);
     updateKeyboard();
     setTimeout(function () { showModal(false); }, 800);
   }
@@ -1490,7 +1634,7 @@
     var msg = tr
       ? (victory ? '弱點特訓完成！多練幾次，錯誤率就會慢慢下降。' : '水晶被摧毀了，放慢一點，先求準再求快吧！')
       : (victory
-          ? (last ? '你擊敗了高塔終極魔王，征服了整座高塔！' : '擊敗了 ' + F.name + '，已解鎖第 ' + (G.floor + 1) + ' 層！')
+          ? (last ? '你擊敗了高塔終極魔王，征服了整座高塔！' : '擊敗了 ' + F.name + (G.floor + 1 <= progress.unlocked ? '，已解鎖第 ' + (G.floor + 1) + ' 層！' : '！（自由跳關：未影響解鎖進度）'))
           : '水晶被摧毀了，穩住節奏、少打錯字再挑戰一次吧！');
     box.innerHTML =
       '<h2>' + title + '</h2><p>' + msg + '</p>' +
@@ -1520,11 +1664,12 @@
 
   /* ================= 重置 ================= */
   $('resetBtn').addEventListener('click', function () {
-    if (confirm('確定要重置所有遊戲進度、成就徽章與錯字統計嗎？此動作無法復原。')) {
+    if (confirm('確定要重置所有遊戲進度、成就徽章、錯字統計與自由跳關設定嗎？此動作無法復原。')) {
       progress = { unlocked: 1, cleared: [] };
       saveProgress();
       resetAch();
       resetWeak();
+      resetFree();
       loadFloor(1);
     }
   });
