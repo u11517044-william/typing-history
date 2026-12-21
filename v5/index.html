@@ -395,6 +395,75 @@
     .crystal { width: 50px; height: 88px; }
     .gate { height: 90px; width: 34px; }
   }
+  /* ===== v6 新增：暫停 / 狂暴 / 連擊 / 指法 / 最佳紀錄 ===== */
+  .mini.pausebtn { color: #fde047; border-color: #a16207; }
+  .mini.pausebtn:hover { background: rgba(253,224,71,.12); color: #fef08a; border-color: #facc15; }
+  .mini.pausebtn.on { background: rgba(250,204,21,.18); color: #fef9c3; border-color: #facc15; box-shadow: 0 0 10px rgba(250,204,21,.5); }
+
+  /* 暫停遮罩（蓋在舞台上） */
+  .pausemask {
+    position: absolute; inset: 0; z-index: 13; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; text-align: center; padding: 16px; background: rgba(2,6,23,.72); backdrop-filter: blur(2px);
+  }
+  .pausemask[hidden] { display: none; }
+  .pausemask h2 { color: #fde047; font-size: 1.5rem; text-shadow: 0 0 10px rgba(250,204,21,.7); }
+  .pausemask .hint { color: var(--dim); font-size: .78rem; }
+
+  /* 舞台上方的短暫提示（狂暴 / 連擊里程碑） */
+  #stageMsg {
+    position: absolute; left: 50%; top: 46px; transform: translateX(-50%); z-index: 9; pointer-events: none;
+    max-width: 94%; text-align: center; font-weight: 900; letter-spacing: 2px; opacity: 0;
+  }
+  #stageMsg.combo { font-size: clamp(1.3rem, 5vw, 2rem); color: #fde68a; text-shadow: 0 0 12px #f59e0b, 0 0 26px #f59e0b, 0 2px 2px #000; }
+  #stageMsg.rage  { font-size: clamp(.95rem, 3.4vw, 1.2rem); color: #fecaca; text-shadow: 0 0 12px #ef4444, 0 0 24px #ef4444, 0 2px 2px #000; }
+  #stageMsg.on { animation: msgPop 1.4s forwards; }
+  #stageMsg.on.rage { animation-duration: 2.4s; }
+  @keyframes msgPop {
+    0%   { opacity: 0; transform: translateX(-50%) scale(.5); }
+    12%  { opacity: 1; transform: translateX(-50%) scale(1.18); }
+    22%  { transform: translateX(-50%) scale(1); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(1); }
+  }
+
+  /* Boss 狂暴 */
+  .boss.rage .bicon-wrap { transform: scale(1.18); transform-origin: 50% 100%; }
+  .boss.rage .bicon { filter: drop-shadow(0 0 10px #ef4444) drop-shadow(0 0 22px #ef4444) saturate(1.3); animation-duration: .45s; }
+  .boss.rage .bname { color: #fff; font-weight: bold; text-shadow: 0 0 8px #ef4444, 0 0 16px #ef4444; }
+  .boss.rage .bhp { box-shadow: 0 0 16px #ef4444; }
+
+  /* 打錯字：Boss 前衝提示 */
+  .dmg.push { color: #fb923c; text-shadow: 0 0 8px #ea580c, 0 2px 2px #000; font-size: 1.1rem; }
+
+  /* 連擊里程碑：目標框外圈光暈（只畫在框外緣，不蓋住字）＋ 貓咪發光 */
+  #targetWrap { position: relative; }
+  #targetWrap.combo-glow::after {
+    content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; opacity: 0;
+    border: 3px solid #fbbf24; box-shadow: 0 0 22px #f59e0b, inset 0 0 18px rgba(245,158,11,.5);
+    animation: comboRing .8s ease-out;
+  }
+  @keyframes comboRing { 0% { opacity: 1; transform: scale(.985); } 100% { opacity: 0; transform: scale(1.03); } }
+  .player.combo-glow .sprite { animation: comboCat .8s ease-out; }
+  @keyframes comboCat {
+    0%   { filter: drop-shadow(0 0 4px #fbbf24); transform: scale(1); }
+    30%  { filter: drop-shadow(0 0 22px #fde047) drop-shadow(0 0 40px #f59e0b); transform: scale(1.22); }
+    100% { filter: drop-shadow(0 0 8px rgba(16,185,129,.7)); transform: scale(1); }
+  }
+
+  /* 指法提示列 + 中文輸入法警告 */
+  #fingerHint { min-height: 1.3em; text-align: center; font-size: .82rem; color: var(--dim); }
+  #fingerHint.lh { color: #67e8f9; }
+  #fingerHint.rh { color: #6ee7b7; }
+  #shiftHint.ime { color: #facc15; font-weight: bold; text-shadow: 0 0 8px rgba(250,204,21,.5); }
+
+  /* 虛擬鍵盤：左手青色、右手綠色（目標鍵） */
+  .key.target.lh { background: #22d3ee; border-color: #a5f3fc; box-shadow: 0 0 12px #22d3ee, 0 0 28px rgba(34,211,238,.6); animation-name: pulseL; }
+  .key.target.rh { background: var(--g); border-color: #6ee7b7; }
+  @keyframes pulseL { 50% { box-shadow: 0 0 6px #22d3ee, 0 0 14px rgba(34,211,238,.4); } }
+
+  /* 歷史最佳紀錄 */
+  .ready .bestrec { font-size: .78rem; color: #fbbf24; border: 1px solid #b45309; border-radius: 8px; padding: 4px 10px; background: rgba(245,158,11,.08); }
+  .box .newbest { display: block; margin-top: 6px; color: #fbbf24; font-size: .82rem; }
 </style>
 </head>
 <body>
@@ -403,6 +472,7 @@
   <a href="../index.html" class="back-btn">← 返回歷程首頁</a>
   <h1>SIDE-TOWER.EXE <span>// 橫向進擊高塔 Boss 戰</span></h1>
   <div class="navbtns">
+    <button id="pauseBtn" class="mini pausebtn" type="button" aria-pressed="false">⏸ 暫停</button>
     <button id="freeBtn" class="mini freebtn" type="button" aria-pressed="false">🔒 自由跳關：關</button>
     <button id="weakBtn" class="mini weakbtn" type="button">📊 錯字分析</button>
     <button id="achBtn" class="mini achbtn" type="button">🏆 成就牆 0/8</button>
@@ -428,6 +498,7 @@
     <div class="stage" id="stage">
       <div id="warn"></div>
       <div id="warnText">⚠ WARNING ⚠</div>
+      <div id="stageMsg"></div>
       <div class="zonelabel zl-l">◀ BOSS 出生點</div>
       <div class="zonelabel zl-r">玩家陣地 ▶</div>
 
@@ -451,11 +522,17 @@
 
       <div class="ground"></div>
       <div class="ready" id="ready"></div>
+      <div class="pausemask" id="pauseMask" hidden>
+        <h2>⏸ 已暫停</h2>
+        <button class="btn primary" id="resumeBtn" type="button">▶ 繼續戰鬥</button>
+        <div class="hint">也可以按 Esc 繼續</div>
+      </div>
     </div>
 
     <div class="log" id="log"></div>
 
-    <div class="target t-char" id="target"></div>
+    <div id="targetWrap"><div class="target t-char" id="target"></div></div>
+    <div id="fingerHint"></div>
     <div id="shiftHint"></div>
     <div id="keyboard"></div>
 
@@ -602,6 +679,10 @@
         tone('square', n[0], n[0], t + n[1], 0.2, 0.09, null, 4000);
       });
       [523.25, 659.25, 783.99, 1046.5].forEach(function (f) { tone('triangle', f, f, t + 0.4, 0.8, 0.12); });
+    },
+    combo: function (t) {                                    // 連擊里程碑：短促上行三音
+      [784, 987.77, 1318.51].forEach(function (f, i) { tone('triangle', f, f, t + i * 0.05, 0.18, 0.12); });
+      tone('sine', 1568, 1568, t + 0.15, 0.22, 0.05);
     },
     lose: function (t) {                                     // 挑戰失敗：下行音 + 低沉收尾
       [[392, 0], [329.63, 0.2], [261.63, 0.4]].forEach(function (n) {
@@ -1149,6 +1230,51 @@
     renderSaveState(ok, true);
   }
 
+  /* ================= 每層歷史最佳紀錄（獨立 localStorage） ================= */
+  var BEST_KEY = 'sideTowerTyping_best_v1';
+  var best = loadBest();            // { '1': { bestTime: 83.4, bestAcc: 98.5, bestDps: 321 }, ... }
+  function loadBest() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem(BEST_KEY));
+      if (d && typeof d === 'object') {
+        Object.keys(d).forEach(function (k) {
+          var v = d[k];
+          if (v && Number(v.bestTime) > 0) out[k] = { bestTime: Number(v.bestTime), bestAcc: Number(v.bestAcc) || 0, bestDps: Number(v.bestDps) || 0 };
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveBest() { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {} }
+  function resetBest() { best = {}; try { localStorage.removeItem(BEST_KEY); } catch (e) {} }
+  function fmtTime(sec) {
+    var t = Math.round(sec * 10), m = Math.floor(t / 600), s = (t % 600) / 10;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+  }
+  // 回傳提示字串：首次通關 / 刷新了哪些紀錄（沒有刷新則為空字串）
+  function recordBest(floor, time, acc, dps) {
+    var r = best[floor], fresh = [];
+    if (!r) {
+      best[floor] = { bestTime: time, bestAcc: acc, bestDps: dps };
+      saveBest();
+      return '首次通關，已建立最佳紀錄';
+    }
+    if (time < r.bestTime) { r.bestTime = time; fresh.push('最短時間'); }
+    if (acc > r.bestAcc)   { r.bestAcc = acc;   fresh.push('最高正確率'); }
+    if (dps > r.bestDps)   { r.bestDps = dps;   fresh.push('最高 DPS'); }
+    saveBest();
+    return fresh.length ? '刷新個人最佳：' + fresh.join('、') : '';
+  }
+  function bestText(n) {
+    var r = best[n];
+    if (!r) return '';                                       // 尚未通關：不顯示
+    return '🏅 最佳｜最短 ' + fmtTime(r.bestTime) + '｜正確率 ' + r.bestAcc.toFixed(1) + '%｜DPS ' + r.bestDps;
+  }
+  function bestNote() {                                      // 勝利彈窗上的新紀錄提示
+    return G.newBest ? '<span class="newbest">🎉 ' + G.newBest + '</span>' : '';
+  }
+
   /* ================= 虛擬鍵盤 ================= */
   var SHIFT_MAP = {
     '!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0',
@@ -1197,20 +1323,32 @@
     el.classList.add(cls);
     setTimeout(function () { el.classList.remove(cls); }, 160);
   }
+  // 目標字元的建議指法（複用 FINGERS）：回傳 { text, hand }，hand 為 'lh' / 'rh' / ''
+  function fingerInfo(c) {
+    var info = keyInfo(c), f = FINGERS[c] || FINGERS[info.base];
+    if (!f) return null;
+    if (typeof f === 'string') return { text: f, hand: '' };            // 空白 / ! / ? 等已有完整說明
+    var text = f[0] + '手' + f[1];
+    if (info.shift) text += '＋' + (LEFT_HAND.indexOf(info.base) !== -1 ? '右' : '左') + '手小指按住 Shift';
+    return { text: text, hand: f[0] === '左' ? 'lh' : 'rh' };
+  }
   function updateKeyboard() {
-    Object.keys(keyEls).forEach(function (k) { keyEls[k].classList.remove('target'); });
-    var hint = $('shiftHint');
-    hint.textContent = '';
+    Object.keys(keyEls).forEach(function (k) { keyEls[k].classList.remove('target', 'lh', 'rh'); });
+    var hint = $('shiftHint'), fh = $('fingerHint');
+    hint.textContent = ''; hint.classList.remove('ime');
+    fh.textContent = ''; fh.className = '';
     if (G.state === 'over') return;
     var c = G.text.charAt(G.pos);
     if (!c) return;
-    var info = keyInfo(c);
-    if (keyEls[info.base]) keyEls[info.base].classList.add('target');
+    var info = keyInfo(c), fg = fingerInfo(c);
+    var el = keyEls[info.base];
+    if (el) { el.classList.add('target'); if (fg && fg.hand) el.classList.add(fg.hand); }
     if (info.shift) {
       var useRight = LEFT_HAND.indexOf(info.base) !== -1;
-      keyEls[useRight ? 'shiftR' : 'shiftL'].classList.add('target');
+      keyEls[useRight ? 'shiftR' : 'shiftL'].classList.add('target', useRight ? 'rh' : 'lh');
       hint.textContent = '提示：請同時按住' + (useRight ? '右' : '左') + '手 Shift 鍵';
     }
+    if (fg) { fh.textContent = '指法：' + fg.text; if (fg.hand) fh.className = fg.hand; }
   }
 
   /* ================= 狀態 ================= */
@@ -1221,7 +1359,8 @@
     bossPos: 0, bossVis: 0,                   // 0（出生點）~ 100（碰到玩家）
     hp: PLAYER_MAX, contactTimer: 0,
     text: '', pos: 0, spans: [], err: false,
-    combo: 0, maxCombo: 0, correct: 0, wrong: 0, totalDmg: 0, elapsed: 0
+    combo: 0, maxCombo: 0, correct: 0, wrong: 0, totalDmg: 0, elapsed: 0,
+    paused: false, rage: false, bossBaseName: '', newBest: ''
   };
   var queue = [], lastUnit = '';
 
@@ -1250,6 +1389,48 @@
     return u;
   }
 
+  /* ================= 暫停 / 狂暴 / 連擊里程碑 ================= */
+  function stageBanner(text, cls) {                          // 舞台上方短暫提示（CSS 動畫自動淡出）
+    var el = $('stageMsg');
+    el.className = ''; void el.offsetWidth;
+    el.textContent = text;
+    el.className = 'on ' + cls;
+  }
+  function setPaused(on, silent) {
+    on = !!on;
+    if (on && G.state !== 'playing') return;                 // 只有戰鬥中可以暫停
+    G.paused = on;
+    $('pauseMask').hidden = !on;
+    var b = $('pauseBtn');
+    b.textContent = on ? '▶ 繼續' : '⏸ 暫停';
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.blur();
+    if (!silent) setLog(on ? '⏸ 戰鬥已暫停（按 Esc 或「繼續戰鬥」恢復）' : '▶ 繼續戰鬥！');
+  }
+  $('pauseBtn').addEventListener('click', function () { setPaused(!G.paused); });
+  $('resumeBtn').addEventListener('click', function () { setPaused(false); });
+
+  // 狂暴：第 4～10 層 Boss（特訓靶除外），血量 ≤ 50% 時觸發一次
+  function checkRage() {
+    if (G.rage || G.training || G.floor < 4 || G.floor > 10) return;
+    if (G.bossHp > G.bossMax * 0.5) return;
+    G.rage = true;
+    $('boss').classList.add('rage');
+    $('bossName').textContent = '🔥 狂暴 ' + G.bossBaseName;
+    stageBanner('⚠ Boss 進入狂暴階段，速度提升！', 'rage');
+    setLog('⚠ Boss 進入狂暴階段，速度提升！');
+    playSfx('warning');
+    shake(true);
+  }
+  // 連擊里程碑：每 10 連擊（外框光暈畫在 #targetWrap 的 ::after，不會蓋住目標字）
+  function comboMilestone(n) {
+    stageBanner('COMBO ×' + n + '!', 'combo');
+    retrigger($('targetWrap'), 'combo-glow');
+    retrigger($('player'), 'combo-glow');
+    playSfx('combo');
+  }
+
   /* ================= 載入樓層 ================= */
   function loadFloor(n, training) {
     if (!training && !canEnter(n)) return;                   // 自由跳關開啟時可進入未解鎖的樓層
@@ -1264,6 +1445,9 @@
     G.hp = PLAYER_MAX; G.contactTimer = 0;
     G.combo = G.maxCombo = G.correct = G.wrong = G.totalDmg = G.elapsed = 0;
     G.wrongMap = {};
+    G.rage = false; G.newBest = ''; G.bossBaseName = training ? '特訓 ' + F.name : 'Lv.' + n + ' ' + F.name;   // 重置狂暴狀態
+    setPaused(false, true);                                  // 切換 / 重開關卡一律解除暫停
+    $('stageMsg').className = '';
     queue = []; lastUnit = '';
     closeModal();
     clearEffects();
@@ -1273,7 +1457,7 @@
     boss.className = 'boss enter';
     setTimeout(function () { boss.classList.remove('enter'); }, 700);
     $('bossIcon').textContent = F.icon;
-    $('bossName').textContent = training ? '特訓 ' + F.name : 'Lv.' + n + ' ' + F.name;
+    $('bossName').textContent = G.bossBaseName;
     $('player').className = 'player';
     $('crystal').className = 'crystal';
     $('warn').classList.remove('on');
@@ -1297,6 +1481,7 @@
     r.innerHTML =
       '<h2>' + (training ? '特訓 · ' : '第 ' + n + ' 層 · ') + F.icon + ' ' + F.name + '</h2>' +
       '<p>' + F.theme + '｜Boss 血量 ' + F.hp + '</p>' +
+      (!training && bestText(n) ? '<div class="bestrec">' + bestText(n) + '</div>' : '') +
       '<button class="btn primary" id="startBtn" type="button">⚔ 開始戰鬥</button>' +
       '<div class="hint">也可以按 Enter 開始</div>';
     $('startBtn').addEventListener('click', startBattle);
@@ -1390,7 +1575,8 @@
       if (cleared) b.classList.add('cleared');
       if (jump) b.classList.add('jump');
       b.disabled = locked;
-      b.title = locked ? '尚未解鎖' : (jump ? F.name + '（自由跳關）' : F.name);
+      var bt = bestText(n);
+      b.title = (locked ? '尚未解鎖' : (jump ? F.name + '（自由跳關）' : F.name)) + (bt ? '\n' + bt : '');
       b.innerHTML = '<span class="ic">' + (locked ? '🔒' : F.icon) + '</span><span>' + n + '</span><small>' + (locked ? '鎖定' : (cleared ? '已擊敗' : (jump ? '可跳關' : '開放'))) + '</small>';
       b.addEventListener('click', function () { loadFloor(n); });
       t.appendChild(b);
@@ -1487,6 +1673,7 @@
     playSfx(unitDone && len > 1 ? 'critical' : 'hit');
     if (!G.training && unitDone && len > 1) addCrit();                      // 成就：單字爆擊累計
     if (!G.training && G.combo >= COMBO_GOAL) unlockAch('speed');           // 成就：連續 30 字未失誤
+    if (G.combo % 10 === 0) comboMilestone(G.combo);                        // 連擊里程碑：10、20、30…
     setTimeout(function () {
       retrigger($('boss'), 'hit');
       floatText('bossIcon', (unitDone ? '爆擊 -' : '-') + dmg, unitDone ? 'crit' : '');
@@ -1498,6 +1685,7 @@
     else setLog('命中！連擊 ' + G.combo + '（傷害 ×' + mult.toFixed(2) + '）');
 
     if (dead) { G.state = 'over'; updateTarget(); renderHud(); win(); return; }
+    checkRage();                                                            // 半血狂暴（只觸發一次）
 
     if (unitDone) {
       retrigger($('target'), 'flash');
@@ -1510,11 +1698,13 @@
 
   function onWrong(k) {
     G.wrong++; G.combo = 0; G.err = true;
+    G.bossPos = Math.min(100, G.bossPos + 2);                  // 打錯字懲罰：Boss 立即前衝 2%
     flashKey(k, 'bad');
     playSfx('wrong');
     updateTarget();
     shake(false);
-    setLog('✖ 打錯了！Boss 繼續前進…');
+    floatText('bossIcon', '+2% 推進', 'push');
+    setLog('✖ 打錯了！Boss 往前衝 +2%！');
   }
 
   function contactTick() {
@@ -1532,13 +1722,26 @@
     var caps = e.getModifierState && e.getModifierState('CapsLock');
     if (caps && G.state === 'playing') $('shiftHint').textContent = '⚠ Caps Lock 已開啟，請先關閉！';
 
-    if (achOpen || weakOpen) { if (e.key === 'Escape') { if (achOpen) closeAch(); else closeWeak(); } return; }
+    // 偵測中文輸入法（組字中 / key 為 Process / keyCode 229）
+    if ((e.isComposing || e.key === 'Process' || e.keyCode === 229) && !achOpen && !weakOpen && (G.state === 'playing' || G.state === 'ready')) {
+      var ime = $('shiftHint');
+      ime.textContent = '⚠ 偵測到中文輸入法，請切換為半形英文！';
+      ime.classList.add('ime');
+      return;
+    }
+
+    if (achOpen || weakOpen) { if (e.key === 'Escape') { if (achOpen) closeAch(); else closeWeak(); } return; }   // 彈窗優先
+
+    if (e.key === 'Escape') {                                   // Esc：戰鬥中切換暫停
+      if (G.state === 'playing') { e.preventDefault(); setPaused(!G.paused); }
+      return;
+    }
 
     if (G.state === 'ready' && !modalOpen) {
       if (e.key === 'Enter') { e.preventDefault(); startBattle(); }
       return;
     }
-    if (G.state !== 'playing') return;
+    if (G.state !== 'playing' || G.paused) return;              // 暫停中不接收打字
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Backspace') { e.preventDefault(); return; }
     if (e.key.length !== 1) return;
@@ -1559,9 +1762,10 @@
     lastTs = ts;
     var F = curFloor();
 
-    if (G.state === 'playing' && !achOpen && !weakOpen) {
+    if (G.state === 'playing' && !achOpen && !weakOpen && !G.paused) {      // 暫停時凍結計時與 Boss 移動
       G.elapsed += dt;
-      G.bossPos = Math.min(100, G.bossPos + F.speed * dt);      // Boss 由左向右推進
+      var spd = F.speed * (G.rage ? 1.3 : 1);                   // 狂暴階段速度 ×1.3
+      G.bossPos = Math.min(100, G.bossPos + spd * dt);          // Boss 由左向右推進
       var contact = G.bossPos >= 100;
       if (contact) {
         G.contactTimer += dt;
@@ -1591,6 +1795,10 @@
     var F = curFloor();
     endWarn();
     if (!G.training) {                                       // 特訓不影響進度與成就
+      var tot = G.correct + G.wrong;                          // 更新本層歷史最佳（特訓不計）
+      G.newBest = recordBest(G.floor, Math.round(G.elapsed * 10) / 10,
+                             tot ? Math.round(G.correct / tot * 1000) / 10 : 0,
+                             G.elapsed > 0.5 ? Math.round(G.totalDmg / G.elapsed) : 0);
       checkWinAchievements();
       if (progress.cleared.indexOf(G.floor) === -1) progress.cleared.push(G.floor);
       advanceUnlock();                                       // 跳關打贏：只記錄通關，不連帶解鎖跳過的樓層
@@ -1637,7 +1845,7 @@
           ? (last ? '你擊敗了高塔終極魔王，征服了整座高塔！' : '擊敗了 ' + F.name + (G.floor + 1 <= progress.unlocked ? '，已解鎖第 ' + (G.floor + 1) + ' 層！' : '！（自由跳關：未影響解鎖進度）'))
           : '水晶被摧毀了，穩住節奏、少打錯字再挑戰一次吧！');
     box.innerHTML =
-      '<h2>' + title + '</h2><p>' + msg + '</p>' +
+      '<h2>' + title + '</h2><p>' + msg + bestNote() + '</p>' +
       '<div class="res">' +
         '<div><b>' + time + '</b><span>戰鬥時間</span></div>' +
         '<div><b>' + dps + '</b><span>DPS</span></div>' +
@@ -1664,12 +1872,13 @@
 
   /* ================= 重置 ================= */
   $('resetBtn').addEventListener('click', function () {
-    if (confirm('確定要重置所有遊戲進度、成就徽章、錯字統計與自由跳關設定嗎？此動作無法復原。')) {
+    if (confirm('確定要重置所有遊戲進度、成就徽章、錯字統計、歷史最佳紀錄與自由跳關設定嗎？此動作無法復原。')) {
       progress = { unlocked: 1, cleared: [] };
       saveProgress();
       resetAch();
       resetWeak();
       resetFree();
+      resetBest();
       loadFloor(1);
     }
   });
