@@ -36,12 +36,11 @@
 
   /* ===== 導覽 ===== */
   .nav {
-    position: sticky; top: 0; z-index: 40;                 /* 捲動時固定在頂端；層級低於彈窗(50)與成就通知(80) */
+    position: sticky; top: 0; z-index: 40;
     display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
     padding: 6px 16px; background: var(--panel);
     border-bottom: 1px solid var(--g); box-shadow: 0 0 18px rgba(16,185,129,.25);
   }
-  /* 返回歷程首頁：固定在最左側，不縮小、不換行 */
   .nav .back-btn {
     position: relative; z-index: 3; order: 1; flex: 0 0 auto; white-space: nowrap;
     color: #10b981; font-weight: bold; text-decoration: none;
@@ -53,21 +52,19 @@
     background: #10b981; color: #052e1f; text-decoration: underline; text-underline-offset: 3px;
     text-shadow: none; box-shadow: 0 0 14px #10b981; outline: none;
   }
-  /* 標題：吃剩餘空間，空間不夠時以 … 收尾，不會把連結或按鈕擠掉 */
   .nav h1 {
     order: 2; flex: 1 1 160px; min-width: 0; margin: 0; text-align: center;
     font-size: 1.15rem; letter-spacing: 2px; color: var(--g2); text-shadow: 0 0 8px rgba(16,185,129,.7);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav h1 span { color: var(--dim); font-size: .85rem; letter-spacing: 1px; }
-  /* 右側按鈕群：空間不夠時整組換到下一行，彼此不重疊 */
   .navbtns { position: relative; z-index: 2; order: 3; flex: 0 1 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 8px; }
   .navbtns .mini { white-space: nowrap; }
   @media (max-width: 860px) {
     .navbtns { flex: 1 1 100%; justify-content: flex-start; }
   }
   @media (max-width: 640px) {
-    .nav { position: static; padding: 8px 12px; }          /* 手機畫面窄，導覽列不固定以免佔掉太多高度 */
+    .nav { position: static; padding: 8px 12px; }
     .nav h1 { flex-basis: 0; font-size: 1rem; letter-spacing: 1px; }
     .navbtns .mini { padding: 4px 8px; font-size: .74rem; }
   }
@@ -136,7 +133,6 @@
   .stage .zonelabel { position: absolute; top: 8px; font-size: .68rem; color: var(--dim); letter-spacing: 1px; z-index: 2; }
   .stage .zl-l { left: 12px; } .stage .zl-r { right: 12px; }
 
-  /* 出生點 */
   .gate {
     position: absolute; left: 4px; bottom: var(--ground); width: 44px; height: 120px; z-index: 2;
     border-radius: 50% / 40%; border: 3px solid var(--purple);
@@ -145,7 +141,6 @@
     animation: gatepulse 2s infinite;
   }
 
-  /* Boss */
   .boss {
     --bc: #a78bfa;
     position: absolute; bottom: var(--ground); left: 44px; z-index: 4;
@@ -174,7 +169,6 @@
   .boss.dead .bicon-wrap { animation: die .9s forwards; }
   .boss.enter .bicon-wrap { animation: enter .6s; }
 
-  /* 玩家陣地 */
   .home { position: absolute; right: 8px; bottom: var(--ground); width: 150px; height: 190px; z-index: 3; }
   .chp { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: #020617; border: 1px solid var(--g); border-radius: 8px; overflow: hidden; box-shadow: 0 0 10px rgba(16,185,129,.4); }
   .chp i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #059669, #34d399); transition: width .2s; }
@@ -194,7 +188,6 @@
   .crystal.danger { background: linear-gradient(135deg, #fecaca, #ef4444 45%, #7f1d1d); filter: drop-shadow(0 0 18px #ef4444); animation: blink .3s infinite; }
   .crystal.dead { background: #334155; filter: none; animation: none; }
 
-  /* 特效 */
   .missile {
     position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; z-index: 6; pointer-events: none;
     background: radial-gradient(#ecfdf5, #10b981 70%);
@@ -216,7 +209,6 @@
 
   .log { min-height: 1.3em; text-align: center; font-size: .82rem; }
 
-  /* ===== 打字目標 ===== */
   .target {
     text-align: center; padding: 6px 12px; min-height: 64px;
     background: #020617; border: 2px solid var(--g); border-radius: 12px; line-height: 1.5;
@@ -238,7 +230,6 @@
   #shiftHint { min-height: 1.25em; font-size: .78rem; color: var(--amber); }
   #shiftHint.ime { color: #fde047; font-weight: bold; text-shadow: 0 0 8px rgba(253,224,71,.6); }
 
-  /* ===== 統計 ===== */
   .hud { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; align-items: stretch; }
   .meter { background: var(--deep); border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; }
   .meter .lab { display: flex; justify-content: space-between; font-size: .75rem; color: var(--dim); margin-bottom: 4px; }
@@ -251,10 +242,8 @@
   .stat .v { font-size: 1rem; color: var(--g2); font-weight: bold; }
   .stat .v.low { color: var(--amber); }
 
-  /* ===== 鍵盤 ===== */
   #keyboard { --kh: clamp(26px, 3.2vw, 34px); width: 100%; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; background: var(--deep); border: 1px solid #334155; border-radius: 10px; }
   #keyboard.kb-off { display: none; }
-  /* 每一列固定高度、按鍵一律填滿該列：不會因字型或狀態改變而上下偏移 */
   .krow { display: flex; gap: 4px; height: var(--kh); align-items: stretch; }
   .key, .spacer { flex: var(--f, 1) 1 0; min-width: 0; height: 100%; }
   .key {
@@ -273,7 +262,6 @@
   .key.bad { background: var(--red); color: #fff; border-color: #fca5a5; box-shadow: 0 0 14px var(--red); animation: none; }
   .note { text-align: center; font-size: .72rem; color: var(--dim); line-height: 1.3; }
 
-  /* ===== 準備畫面 / 彈窗 ===== */
   .ready {
     position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 8px; text-align: center; padding: 16px; background: rgba(2,6,23,.88);
@@ -299,7 +287,6 @@
   .btn.primary { background: var(--g); color: #052e1f; box-shadow: 0 0 12px var(--g); }
   .btn.primary:hover { background: var(--g2); }
 
-  /* ===== 動畫 ===== */
   @keyframes blink { 50% { opacity: .55; } }
   @keyframes pulse { 50% { box-shadow: 0 0 6px var(--g), 0 0 14px rgba(16,185,129,.4); } }
   @keyframes pop { 0% { transform: scale(1.4); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
@@ -319,11 +306,9 @@
   .mini.sound { color: var(--g2); border-color: var(--g); }
   .mini.sound:hover { background: rgba(16,185,129,.18); color: var(--g2); border-color: var(--g); }
   .mini.sound.off { color: var(--dim); border-color: #334155; }
-
   .mini.achbtn { color: #fbbf24; border-color: #b45309; }
   .mini.achbtn:hover { background: rgba(251,191,36,.12); color: #fde68a; border-color: #fbbf24; }
 
-  /* ===== 成就牆 ===== */
   .achbox { max-width: 760px; max-height: 88vh; overflow-y: auto; }
   .achhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
   .achhead h2 { margin: 0; }
@@ -352,7 +337,6 @@
   .mini.weakbtn:hover { background: rgba(103,232,249,.10); color: #cffafe; border-color: #67e8f9; }
   .btn:disabled { opacity: .4; cursor: not-allowed; }
 
-  /* ===== 錯字分析 ===== */
   .weakbox { max-width: 620px; max-height: 88vh; overflow-y: auto; }
   .weaksum { font-size: .82rem; color: var(--dim); margin-bottom: 12px; }
   .weakempty { padding: 26px 8px; color: var(--dim); font-size: .9rem; }
@@ -372,7 +356,6 @@
   .res div.worst.ok b { color: var(--g2); }
   .res div.worst .wtip { display: block; margin-top: 4px; color: var(--txt); }
 
-  /* ===== 成就解鎖通知（右上角）===== */
   #toasts { position: fixed; top: 64px; right: 14px; z-index: 80; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
   .toast {
     position: relative; overflow: hidden; min-width: 250px; max-width: 330px;
@@ -406,7 +389,6 @@
     .gate { height: 90px; width: 34px; }
   }
 
-  /* ===== v6 新增 ===== */
   @keyframes pulseL { 50% { box-shadow: 0 0 6px #22d3ee, 0 0 14px rgba(34,211,238,.4); } }
   .dmg.push { font-size: 1.05rem; color: #fb923c; text-shadow: 0 0 8px #ea580c, 0 2px 2px #000; }
   .mini.pausebtn { color: #fde68a; border-color: #a16207; }
@@ -419,7 +401,7 @@
   .pauseov[hidden] { display: none; }
   .pauseov h2 { color: #fde68a; font-size: 1.6rem; letter-spacing: 3px; text-shadow: 0 0 10px rgba(251,191,36,.6); }
   .pauseov p { font-size: .82rem; color: var(--dim); }
-  /* 狂暴 */
+
   .boss.rage .bicon-wrap { transform: scale(1.14); transform-origin: 50% 100%; }
   .boss.rage .bicon { filter: drop-shadow(0 0 10px #ef4444) drop-shadow(0 0 26px #ef4444); }
   .boss.rage .bname { color: #fecaca; font-weight: bold; text-shadow: 0 0 8px #ef4444; }
@@ -428,7 +410,7 @@
     font-size: 1rem; font-weight: 900; color: #fecaca; text-shadow: 0 0 12px #ef4444, 0 2px 2px #000; padding: 4px 12px; border: 1px solid #ef4444; border-radius: 8px; background: rgba(127,29,29,.55); }
   #rageText.on { animation: rageshow 2.6s forwards; }
   @keyframes rageshow { 0% { opacity: 0; transform: translateX(-50%) scale(.7); } 12% { opacity: 1; transform: translateX(-50%) scale(1.1); } 22% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
-  /* 連擊里程碑 */
+
   .combopop { position: absolute; left: 50%; top: 30%; z-index: 9; pointer-events: none; white-space: nowrap; font-size: 1.8rem; font-weight: 900; color: #fde047;
     text-shadow: 0 0 14px #f59e0b, 0 0 28px #f59e0b, 0 2px 2px #000; animation: combopop 1s forwards; }
   @keyframes combopop { 0% { transform: translate(-50%, 6px) scale(.5); opacity: 0; } 20% { transform: translate(-50%, 0) scale(1.2); opacity: 1; } 35% { transform: translate(-50%, 0) scale(1); } 100% { transform: translate(-50%, -30px) scale(1); opacity: 0; } }
@@ -437,7 +419,6 @@
   .target.cglow { animation: cglowT .9s; }
   .player.cglow .sprite { animation: cglowP .9s; }
 
-  /* ===== 自訂題庫 ===== */
   .mini.custombtn { color: #93c5fd; border-color: #1d4ed8; }
   .mini.custombtn:hover { background: rgba(147,197,253,.12); color: #dbeafe; border-color: #60a5fa; }
   .custombox { max-width: 720px; max-height: 90vh; overflow-y: auto; text-align: left; }
@@ -484,6 +465,28 @@
   .custom-io .btns { justify-content: flex-start; gap: 8px; }
   .custom-empty { padding: 14px 10px; text-align: center; color: var(--dim); font-size: .82rem; background: var(--deep); border: 1px dashed #334155; border-radius: 10px; margin-bottom: 12px; }
   .custom-note { font-size: .73rem; color: var(--dim); margin: 0; }
+
+  /* ===== 免 Google 帳號玩家名稱登入 ===== */
+  .mini.playerbtn { color: #6ee7b7; border-color: #059669; font-weight: bold; }
+  .mini.playerbtn:hover { background: rgba(16,185,129,.16); color: #d1fae5; border-color: #34d399; }
+  .playerbox { max-width: 460px; text-align: left; }
+  .playerbox h2 { text-align: left; margin-bottom: 8px; }
+  .player-input-row { display: flex; gap: 8px; margin: 12px 0; }
+  .player-input-row input {
+    flex: 1; background: #020617; color: var(--txt); border: 1px solid var(--g);
+    border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: .95rem;
+    user-select: text;
+  }
+  .player-input-row input:focus { outline: none; box-shadow: 0 0 0 2px rgba(16,185,129,.35); }
+  .player-tip { font-size: .78rem; color: var(--pending); line-height: 1.5; margin-top: 10px; }
+  .player-msg { font-size: .82rem; color: var(--g2); min-height: 1.2em; margin-bottom: 6px; }
+  .player-msg.err { color: #f87171; }
+  .player-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .player-chip {
+    background: var(--deep); color: var(--txt); border: 1px solid #334155;
+    padding: 4px 10px; border-radius: 999px; font-size: .78rem;
+  }
+  .player-chip:hover { border-color: var(--g); color: var(--g2); }
 </style>
 </head>
 <body>
@@ -495,6 +498,7 @@
     <button id="pauseBtn" class="mini pausebtn" type="button">暫停</button>
     <button id="blindBtn" class="mini blindbtn" type="button" aria-pressed="false">盲打模式：關</button>
     <button id="freeBtn" class="mini freebtn" type="button" aria-pressed="false">🔒 自由跳關：關</button>
+    <button id="playerBtn" class="mini playerbtn" type="button">👤 玩家：未登入</button>
     <button id="customBtn" class="mini custombtn" type="button">📝 自訂題庫</button>
     <button id="weakBtn" class="mini weakbtn" type="button">📊 錯字分析</button>
     <button id="achBtn" class="mini achbtn" type="button">🏆 成就牆 0/8</button>
@@ -504,7 +508,6 @@
 </header>
 
 <main>
-  <!-- 頂端：樓層選擇器 / 進度地圖 -->
   <section class="card top">
     <div class="toprow">
       <div id="floorTitle"></div>
@@ -515,7 +518,6 @@
     <div class="prog"><span id="progText">通關 0/10</span><div class="track"><i id="progBar"></i></div></div>
   </section>
 
-  <!-- 戰鬥 -->
   <section class="card" id="app">
     <div class="stage" id="stage">
       <div id="warn"></div>
@@ -576,6 +578,29 @@
 
 <div id="modal" class="modal" hidden><div class="box" id="modalBox"></div></div>
 
+<!-- 玩家名稱登入（免 Google 帳號） -->
+<div id="playerModal" class="modal" hidden>
+  <div class="box playerbox" role="dialog" aria-label="玩家登入">
+    <div class="achhead">
+      <h2>👤 玩家名稱登入</h2>
+      <button id="playerClose" class="mini" type="button">X 關閉</button>
+    </div>
+    <p class="custom-sub" style="margin-bottom:6px;">輸入你的名字就能建立或讀取專屬存檔，完全不需要 Google 帳號！下次輸入相同的名字即可接續進度。</p>
+    <div class="player-input-row">
+      <input id="playerNameInput" type="text" maxlength="20" placeholder="請輸入玩家名稱（例如：小明）">
+      <button id="playerConfirmBtn" class="btn primary" type="button">登入 / 讀取</button>
+    </div>
+    <div id="playerMsg" class="player-msg"></div>
+    <div id="recentPlayersWrap" hidden>
+      <div style="font-size:.76rem;color:var(--dim);">快速切換已建立的玩家：</div>
+      <div id="recentPlayersList" class="player-list"></div>
+    </div>
+    <p class="player-tip">
+      存檔包含：通關樓層、成就徽章、錯字統計、歷史最佳紀錄與自訂題庫，皆自動儲存在本機瀏覽器。
+    </p>
+  </div>
+</div>
+
 <!-- 成就牆 -->
 <div id="achModal" class="modal" hidden>
   <div class="box achbox" role="dialog" aria-label="成就牆">
@@ -609,7 +634,7 @@
       <h2>📝 自訂題庫 / 專屬挑戰</h2>
       <button id="customClose" class="mini" type="button">X 關閉</button>
     </div>
-    <p class="custom-sub">貼上你想練習的英文單字、片語或考試重點句子，儲存在本機瀏覽器，隨時開打專屬 Boss（不影響主線樓層解鎖與成就）。</p>
+    <p class="custom-sub">貼上你想練習的英文單字、片語或考試重點句子，儲存在目前玩家存檔中，隨時開打專屬 Boss（不影響主線樓層解鎖與成就）。</p>
     <div id="customDeckList" class="cdeck-list"></div>
     <div class="custom-editor">
       <div class="custom-editor-title" id="customEditorTitle">➕ 新增題組</div>
@@ -652,35 +677,138 @@
   </div>
 </div>
 
-<!-- 成就解鎖通知 -->
 <div id="toasts" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
 
-  /* ================= 音效（Web Audio 即時合成：不需要任何外部音檔）================= */
+  /* ================= 免 Google 帳號：玩家名稱存檔系統 ================= */
+  var LAST_PLAYER_KEY = 'sideTowerTyping_lastPlayer';
+  var PLAYERS_INDEX_KEY = 'sideTowerTyping_playersList';
+  var currentPlayerName = '';
+  var currentPlayerId = 'guest';
+  var playerOpen = false;
+
+  function normPlayerId(name) {
+    var s = (name || '').trim().toLowerCase().replace(/\s+/g, '_');
+    return s || 'guest';
+  }
+  function pKey(base) {
+    return base + '__u_' + currentPlayerId;
+  }
+  function getSavedPlayers() {
+    try {
+      var list = JSON.parse(localStorage.getItem(PLAYERS_INDEX_KEY));
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function addSavedPlayer(name) {
+    var list = getSavedPlayers().filter(function (n) { return normPlayerId(n) !== normPlayerId(name); });
+    list.unshift(name);
+    if (list.length > 10) list = list.slice(0, 10);
+    try { localStorage.setItem(PLAYERS_INDEX_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function renderPlayerBtn() {
+    var b = $('playerBtn');
+    if (b) b.textContent = currentPlayerName ? '👤 玩家：' + currentPlayerName : '👤 玩家：登入 / 切換';
+  }
+  function renderRecentPlayers() {
+    var list = getSavedPlayers();
+    var wrap = $('recentPlayersWrap');
+    var box = $('recentPlayersList');
+    if (!wrap || !box) return;
+    if (!list.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    box.innerHTML = '';
+    list.forEach(function (name) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'player-chip';
+      btn.textContent = name;
+      btn.addEventListener('click', function () {
+        $('playerNameInput').value = name;
+        switchPlayer(name, true);
+      });
+      box.appendChild(btn);
+    });
+  }
+  function openPlayerModal() {
+    playerOpen = true;
+    $('playerMsg').textContent = '';
+    $('playerMsg').className = 'player-msg';
+    $('playerNameInput').value = currentPlayerName;
+    renderRecentPlayers();
+    $('playerModal').hidden = false;
+    setTimeout(function () { $('playerNameInput').focus(); $('playerNameInput').select(); }, 50);
+    $('playerBtn').blur();
+  }
+  function closePlayerModal() {
+    playerOpen = false;
+    $('playerModal').hidden = true;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  function switchPlayer(rawName, closeAfter) {
+    var name = (rawName || '').trim().slice(0, 20);
+    var msg = $('playerMsg');
+    if (!name) {
+      if (msg) { msg.textContent = '請先輸入玩家名稱！'; msg.className = 'player-msg err'; }
+      return;
+    }
+    var isExisting = getSavedPlayers().some(function (n) { return normPlayerId(n) === normPlayerId(name); });
+    currentPlayerName = name;
+    currentPlayerId = normPlayerId(name);
+    try { localStorage.setItem(LAST_PLAYER_KEY, name); } catch (e) {}
+    addSavedPlayer(name);
+
+    // 重新讀取該玩家專屬的所有存檔
+    progress = loadProgress();
+    ach = loadAch();
+    weak = loadWeak();
+    best = loadBest();
+    customStore = loadCustomStore();
+    try { freeJump = localStorage.getItem(pKey(FREE_KEY)) === '1'; } catch (e) { freeJump = false; }
+    try { blind = localStorage.getItem(pKey(BLIND_KEY)) === '1'; } catch (e) { blind = false; }
+
+    renderPlayerBtn();
+    renderAchBtn();
+    renderFreeBtn();
+    renderBlind();
+    loadFloor(progress.unlocked);
+    if (achOpen) renderAch();
+    if (weakOpen) renderWeak();
+    if (customOpen) renderCustomList();
+
+    if (msg) {
+      msg.className = 'player-msg';
+      msg.textContent = isExisting
+        ? '✅ 歡迎回來，' + name + '！已讀取你的存檔（第 ' + progress.unlocked + ' 層）'
+        : '✅ 已為「' + name + '」建立新存檔，開始冒險吧！';
+    }
+    if (closeAfter) setTimeout(closePlayerModal, 350);
+  }
+
+  /* ================= 音效（Web Audio）================= */
   var MUTE_KEY = 'sideTowerTyping_muted';
   var muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 
   var SFX_VOL = 0.8, BGM_VOL = 0.22;
   var actx = null, master = null, sfxBus = null, bgmBus = null, noiseBuf = null;
-  var bgmWanted = false;                                     // 使用者互動 / 開始戰鬥後為 true，取消靜音時據此恢復 BGM
+  var bgmWanted = false;
 
-  // 建立（或喚醒）AudioContext：瀏覽器規定要在按鍵 / 點擊之後才能真正發聲
   function ensureCtx() {
     if (!actx) {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       try { actx = new Ctx(); } catch (e) { return null; }
-      var comp = actx.createDynamicsCompressor();            // 壓縮器：多層音效疊加時避免破音
+      var comp = actx.createDynamicsCompressor();
       comp.threshold.value = -12; comp.ratio.value = 6;
       master = actx.createGain();
       master.gain.value = muted ? 0 : 1;
       sfxBus = actx.createGain(); sfxBus.gain.value = SFX_VOL;
       sfxBus.connect(master); master.connect(comp); comp.connect(actx.destination);
-      noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);   // 1 秒白噪音，給打擊聲用
+      noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
       var d = noiseBuf.getChannelData(0);
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
@@ -689,8 +817,6 @@
     }
     return actx;
   }
-
-  // 一個振盪器：頻率從 f0 滑到 f1，音量 快速淡入 → 指數淡出；lp 為低通濾波截止頻率（可省略）
   function tone(type, f0, f1, t, dur, vol, bus, lp) {
     var o = actx.createOscillator(), g = actx.createGain();
     o.type = type;
@@ -709,7 +835,6 @@
     g.connect(bus || sfxBus);
     o.start(t); o.stop(t + dur + 0.03);
   }
-  // 一小段濾波過的噪音（打擊感、hi-hat）
   function noise(t, dur, vol, ftype, freq, bus) {
     var s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter();
     s.buffer = noiseBuf;
@@ -719,102 +844,68 @@
     s.connect(f); f.connect(g); g.connect(bus || sfxBus);
     s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
   }
-
   var SFX = {
-    hit: function (t) {                                      // 敲對字母：清脆短促的射擊音
-      tone('triangle', 1500, 520, t, 0.09, 0.16);
-      noise(t, 0.03, 0.05, 'highpass', 5000);
-    },
-    critical: function (t) {                                 // 完成單字爆擊：低頻重擊 + 上行亮音
+    hit: function (t) { tone('triangle', 1500, 520, t, 0.09, 0.16); noise(t, 0.03, 0.05, 'highpass', 5000); },
+    critical: function (t) {
       tone('sine', 190, 45, t, 0.24, 0.42);
       noise(t, 0.16, 0.20, 'bandpass', 1800);
       [880, 1174.66, 1567.98].forEach(function (f, i) { tone('square', f, f, t + i * 0.045, 0.16, 0.08, null, 5200); });
       tone('sawtooth', 2600, 700, t, 0.12, 0.05, null, 6000);
     },
-    wrong: function (t) {                                    // 打錯字：低沉短促的錯誤音
-      tone('sawtooth', 170, 100, t, 0.17, 0.15, null, 650);
-      tone('square', 85, 70, t, 0.17, 0.08, null, 400);
-    },
-    warning: function (t) {                                  // Boss 撞擊水晶：雙音警報 + 低頻震動
-      tone('square', 880, 880, t, 0.09, 0.10, null, 2800);
-      tone('square', 620, 620, t + 0.11, 0.09, 0.10, null, 2800);
-      tone('sine', 95, 45, t, 0.28, 0.34);
-    },
-    achievement: function (t) {                              // 成就解鎖：上行琶音 + 高八度閃光
+    wrong: function (t) { tone('sawtooth', 170, 100, t, 0.17, 0.15, null, 650); tone('square', 85, 70, t, 0.17, 0.08, null, 400); },
+    warning: function (t) { tone('square', 880, 880, t, 0.09, 0.10, null, 2800); tone('square', 620, 620, t + 0.11, 0.09, 0.10, null, 2800); tone('sine', 95, 45, t, 0.28, 0.34); },
+    achievement: function (t) {
       [659.25, 830.61, 987.77, 1318.51].forEach(function (f, i) {
         tone('triangle', f, f, t + i * 0.09, 0.36, 0.17);
         tone('sine', f * 2, f * 2, t + i * 0.09, 0.28, 0.05);
       });
     },
-    win: function (t) {                                      // 通關勝利：三連號角 + 長和弦
-      [[523.25, 0], [659.25, 0.13], [783.99, 0.26]].forEach(function (n) {
-        tone('square', n[0], n[0], t + n[1], 0.2, 0.09, null, 4000);
-      });
+    win: function (t) {
+      [[523.25, 0], [659.25, 0.13], [783.99, 0.26]].forEach(function (n) { tone('square', n[0], n[0], t + n[1], 0.2, 0.09, null, 4000); });
       [523.25, 659.25, 783.99, 1046.5].forEach(function (f) { tone('triangle', f, f, t + 0.4, 0.8, 0.12); });
     },
-    lose: function (t) {                                     // 挑戰失敗：下行音 + 低沉收尾
-      [[392, 0], [329.63, 0.2], [261.63, 0.4]].forEach(function (n) {
-        tone('sawtooth', n[0], n[0] * 0.97, t + n[1], 0.26, 0.11, null, 1400);
-      });
+    lose: function (t) {
+      [[392, 0], [329.63, 0.2], [261.63, 0.4]].forEach(function (n) { tone('sawtooth', n[0], n[0] * 0.97, t + n[1], 0.26, 0.11, null, 1400); });
       tone('sawtooth', 196, 110, t + 0.62, 0.7, 0.14, null, 900);
     }
   };
-  function playSfx(name) {
-    if (muted || !SFX[name]) return;
-    var c = ensureCtx();
-    if (!c) return;
-    SFX[name](c.currentTime + 0.005);
-  }
+  function playSfx(name) { if (muted || !SFX[name]) return; var c = ensureCtx(); if (!c) return; SFX[name](c.currentTime + 0.005); }
 
-  /* ---------- 背景音樂：用排程音符循環（Am – F – C – G，112 BPM）---------- */
-  var BGM_STEP = 60 / 112 / 2;                               // 每一步 = 一個八分音符
-  var BGM_CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];   // MIDI 音高
-  var BGM_BASS = [0, 3, 4, 6];                               // 每小節（8 步）低音出現的位置
-  var BGM_ARP = [0, 1, 2, 1, 0, 1, 2, 1];                    // 琶音依序取和弦的第幾個音
+  var BGM_STEP = 60 / 112 / 2;
+  var BGM_CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  var BGM_BASS = [0, 3, 4, 6];
+  var BGM_ARP = [0, 1, 2, 1, 0, 1, 2, 1];
   var bgm = { on: false, timer: null, step: 0, next: 0 };
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function bgmNote(step, t) {
     var s = step % 8, ch = BGM_CHORDS[Math.floor(step / 8) % 4], bus = bgmBus;
     var root = mtof(ch[0] - 12), arp = mtof(ch[BGM_ARP[s]] + 12);
-    if (BGM_BASS.indexOf(s) !== -1) tone('triangle', root, root, t, BGM_STEP * 1.6, 0.34, bus, 500);   // 低音
-    if (s === 0 || s === 4) tone('sine', 120, 45, t, 0.16, 0.34, bus);                                 // 底鼓
-    if (s % 2 === 1) noise(t, 0.04, 0.10, 'highpass', 7000, bus);                                      // 反拍 hi-hat
-    tone('triangle', arp, arp, t, BGM_STEP * 0.9, 0.15, bus, 3000);                                    // 琶音
+    if (BGM_BASS.indexOf(s) !== -1) tone('triangle', root, root, t, BGM_STEP * 1.6, 0.34, bus, 500);
+    if (s === 0 || s === 4) tone('sine', 120, 45, t, 0.16, 0.34, bus);
+    if (s % 2 === 1) noise(t, 0.04, 0.10, 'highpass', 7000, bus);
+    tone('triangle', arp, arp, t, BGM_STEP * 0.9, 0.15, bus, 3000);
   }
   function bgmSchedule() {
     if (!bgm.on || !actx) return;
-    if (bgm.next < actx.currentTime) bgm.next = actx.currentTime + 0.05;       // 分頁被節流後追不上時直接跳過，避免一次爆出一堆音
-    while (bgm.next < actx.currentTime + 0.35) {
-      bgmNote(bgm.step, bgm.next);
-      bgm.next += BGM_STEP;
-      bgm.step = (bgm.step + 1) % 32;
-    }
+    if (bgm.next < actx.currentTime) bgm.next = actx.currentTime + 0.05;
+    while (bgm.next < actx.currentTime + 0.35) { bgmNote(bgm.step, bgm.next); bgm.next += BGM_STEP; bgm.step = (bgm.step + 1) % 32; }
   }
   function startBgm() {
     bgmWanted = true;
     if (muted || bgm.on || document.hidden) return;
-    var c = ensureCtx();
-    if (!c) return;
+    var c = ensureCtx(); if (!c) return;
     bgmBus = c.createGain(); bgmBus.gain.value = BGM_VOL; bgmBus.connect(master);
     bgm.on = true; bgm.step = 0; bgm.next = c.currentTime + 0.08;
-    bgmSchedule();
-    bgm.timer = setInterval(bgmSchedule, 100);
+    bgmSchedule(); bgm.timer = setInterval(bgmSchedule, 100);
   }
   function stopBgm() {
     if (!bgm.on) return;
-    bgm.on = false;
-    clearInterval(bgm.timer); bgm.timer = null;
+    bgm.on = false; clearInterval(bgm.timer); bgm.timer = null;
     var b = bgmBus; bgmBus = null;
-    if (b && actx) {                                         // 快速淡出後把整條 BGM 線路拆掉，已排程的音符也會一起消失
-      b.gain.setTargetAtTime(0, actx.currentTime, 0.03);
-      setTimeout(function () { try { b.disconnect(); } catch (e) {} }, 400);
-    }
+    if (b && actx) { b.gain.setTargetAtTime(0, actx.currentTime, 0.03); setTimeout(function () { try { b.disconnect(); } catch (e) {} }, 400); }
   }
-  document.addEventListener('visibilitychange', function () {   // 切到別的分頁就暫停 BGM，回來再接續
-    if (document.hidden) stopBgm(); else if (bgmWanted) startBgm();
-  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopBgm(); else if (bgmWanted) startBgm(); });
 
-  /* ---------- 靜音開關 ---------- */
   function updateMuteBtn() {
     var b = document.getElementById('muteBtn');
     b.textContent = muted ? '🔇 靜音' : '🔊 音效開啟';
@@ -824,15 +915,13 @@
   function toggleMute() {
     muted = !muted;
     try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
-    if (master && actx) master.gain.setTargetAtTime(muted ? 0 : 1, actx.currentTime, 0.02);   // 立刻切斷尚在發聲的音效
+    if (master && actx) master.gain.setTargetAtTime(muted ? 0 : 1, actx.currentTime, 0.02);
     if (muted) stopBgm(); else if (bgmWanted) startBgm();
     updateMuteBtn();
-    document.getElementById('muteBtn').blur();               // 避免之後按空白鍵誤觸按鈕
+    document.getElementById('muteBtn').blur();
   }
-  // 第一次按鍵或點擊時才建立 AudioContext 並啟動 BGM（符合瀏覽器的自動播放限制）
   function firstGesture() {
-    ensureCtx();
-    startBgm();
+    ensureCtx(); startBgm();
     document.removeEventListener('keydown', firstGesture);
     document.removeEventListener('pointerdown', firstGesture);
   }
@@ -843,12 +932,7 @@
 
   /* ================= 成就徽章系統 ================= */
   var ACH_KEY = 'sideTowerTyping_achievements_v1';
-  var CRIT_GOAL = 20;          // 爆擊大師：累計單字爆擊次數
-  var COMBO_GOAL = 30;         // 疾速連擊：連續打對字母數
-  var WPM_GOAL = 60;           // 疾速連擊：或單場 WPM
-  var WPM_MIN_CHARS = 50;      // 計算 WPM 至少要打對這麼多字，避免幾個字就爆衝的短戰鬥灌水
-  var LOW_HP = 20;             // 極限生存：水晶血量 ≤ 此值仍獲勝（每次扣 20，血量只會是 20 的倍數）
-
+  var CRIT_GOAL = 20, COMBO_GOAL = 30, WPM_GOAL = 60, WPM_MIN_CHARS = 50, LOW_HP = 20;
   var ACHIEVEMENTS = [
     { id: 'first',     icon: '🥉', name: '初出茅廬',   desc: '突破第 1 層高塔 Boss' },
     { id: 'explorer',  icon: '🥈', name: '高塔探險家', desc: '突破第 5 層高塔 Boss' },
@@ -859,95 +943,64 @@
     { id: 'survivor',  icon: '🛡️', name: '極限生存',   desc: '水晶血量剩 20 HP 以下，仍成功擊敗 Boss' },
     { id: 'legend',    icon: '🏆', name: '鍵盤傳奇',   desc: '解鎖以上所有成就' }
   ];
-
-  var ach = loadAch();
+  var ach = { unlocked: {}, crits: 0 };
   var achOpen = false;
 
   function loadAch() {
     try {
-      var d = JSON.parse(localStorage.getItem(ACH_KEY));
+      var d = JSON.parse(localStorage.getItem(pKey(ACH_KEY)));
       if (d && typeof d === 'object') {
-        return {
-          unlocked: (d.unlocked && typeof d.unlocked === 'object') ? d.unlocked : {},
-          crits: Number(d.crits) || 0
-        };
+        return { unlocked: (d.unlocked && typeof d.unlocked === 'object') ? d.unlocked : {}, crits: Number(d.crits) || 0 };
       }
     } catch (e) {}
     return { unlocked: {}, crits: 0 };
   }
-  function saveAch() {
-    try { localStorage.setItem(ACH_KEY, JSON.stringify(ach)); } catch (e) {}
-  }
-  function achById(id) {
-    for (var i = 0; i < ACHIEVEMENTS.length; i++) if (ACHIEVEMENTS[i].id === id) return ACHIEVEMENTS[i];
-    return null;
-  }
-  function achCount() {
-    return ACHIEVEMENTS.filter(function (a) { return !!ach.unlocked[a.id]; }).length;
-  }
+  function saveAch() { try { localStorage.setItem(pKey(ACH_KEY), JSON.stringify(ach)); } catch (e) {} }
+  function achById(id) { for (var i = 0; i < ACHIEVEMENTS.length; i++) if (ACHIEVEMENTS[i].id === id) return ACHIEVEMENTS[i]; return null; }
+  function achCount() { return ACHIEVEMENTS.filter(function (a) { return !!ach.unlocked[a.id]; }).length; }
   function fmtDate(ts) {
     var d = new Date(ts);
     function p(n) { return (n < 10 ? '0' : '') + n; }
     return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
-
   function showToast(a) {
     var box = document.getElementById('toasts');
     var nav = document.querySelector('header.nav');
-    box.style.top = (nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 64) + 'px';   // 避開導覽列
+    box.style.top = (nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 64) + 'px';
     var t = document.createElement('div');
     t.className = 'toast';
     t.innerHTML = '<div class="ti">' + a.icon + '</div><div><div class="tt">🏆 解鎖成就：' + a.name + '</div><div class="td">' + a.desc + '</div></div>';
     box.appendChild(t);
     setTimeout(function () { t.remove(); }, 4700);
   }
-
   function unlockAch(id) {
     if (ach.unlocked[id]) return;
-    var a = achById(id);
-    if (!a) return;
+    var a = achById(id); if (!a) return;
     ach.unlocked[id] = Date.now();
-    saveAch();
-    showToast(a);
-    playSfx('achievement');
-    renderAchBtn();
+    saveAch(); showToast(a); playSfx('achievement'); renderAchBtn();
     if (achOpen) renderAch();
-    if (id !== 'legend') {                                   // 其餘 7 個全解鎖 → 鍵盤傳奇
+    if (id !== 'legend') {
       var all = ACHIEVEMENTS.every(function (x) { return x.id === 'legend' || ach.unlocked[x.id]; });
       if (all) unlockAch('legend');
     }
   }
-
-  function addCrit() {
-    ach.crits++;
-    saveAch();
-    if (ach.crits >= CRIT_GOAL) unlockAch('crit');
-  }
-
-  // 擊敗 Boss 時結算的成就（在 win() 呼叫）
+  function addCrit() { ach.crits++; saveAch(); if (ach.crits >= CRIT_GOAL) unlockAch('crit'); }
   function checkWinAchievements() {
-    if (G.floor === 1)  unlockAch('first');
-    if (G.floor === 5)  unlockAch('explorer');
+    if (G.floor === 1) unlockAch('first');
+    if (G.floor === 5) unlockAch('explorer');
     if (G.floor === 10) unlockAch('conqueror');
-    if (G.wrong === 0)  unlockAch('perfect');
+    if (G.wrong === 0) unlockAch('perfect');
     if (G.hp <= LOW_HP) unlockAch('survivor');
     var wpm = (G.correct / 5) / (Math.max(G.elapsed, 1) / 60);
     if (G.correct >= WPM_MIN_CHARS && wpm >= WPM_GOAL) unlockAch('speed');
   }
-
-  function renderAchBtn() {
-    document.getElementById('achBtn').textContent = '🏆 成就牆 ' + achCount() + '/' + ACHIEVEMENTS.length;
-  }
+  function renderAchBtn() { document.getElementById('achBtn').textContent = '🏆 成就牆 ' + achCount() + '/' + ACHIEVEMENTS.length; }
   function renderAch() {
     document.getElementById('achSummary').textContent = '已解鎖 ' + achCount() + ' / ' + ACHIEVEMENTS.length + ' 個徽章';
-    var grid = document.getElementById('achGrid');
-    grid.innerHTML = '';
+    var grid = document.getElementById('achGrid'); grid.innerHTML = '';
     ACHIEVEMENTS.forEach(function (a) {
       var ts = ach.unlocked[a.id];
-      var status;
-      if (ts) status = '已解鎖於 ' + fmtDate(ts);
-      else if (a.id === 'crit') status = '🔒 未解鎖｜進度 ' + Math.min(ach.crits, CRIT_GOAL) + ' / ' + CRIT_GOAL;
-      else status = '🔒 未解鎖';
+      var status = ts ? '已解鎖於 ' + fmtDate(ts) : (a.id === 'crit' ? '🔒 未解鎖｜進度 ' + Math.min(ach.crits, CRIT_GOAL) + ' / ' + CRIT_GOAL : '🔒 未解鎖');
       var d = document.createElement('div');
       d.className = 'badge' + (ts ? ' got' : '');
       d.innerHTML = '<div class="bi">' + a.icon + (ts ? '' : '<span class="lock">🔒</span>') + '</div>' +
@@ -955,35 +1008,18 @@
       grid.appendChild(d);
     });
   }
-  function openAch() {
-    achOpen = true;                                          // 開啟期間遊戲暫停、不接收打字
-    renderAch();
-    document.getElementById('achModal').hidden = false;
-    document.getElementById('achBtn').blur();
-  }
-  function closeAch() {
-    achOpen = false;
-    document.getElementById('achModal').hidden = true;
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
-  function resetAch() {
-    ach = { unlocked: {}, crits: 0 };
-    saveAch();
-    renderAchBtn();
-    if (achOpen) renderAch();
-  }
+  function openAch() { achOpen = true; renderAch(); document.getElementById('achModal').hidden = false; document.getElementById('achBtn').blur(); }
+  function closeAch() { achOpen = false; document.getElementById('achModal').hidden = true; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function resetAch() { ach = { unlocked: {}, crits: 0 }; saveAch(); renderAchBtn(); if (achOpen) renderAch(); }
   document.getElementById('achBtn').addEventListener('click', openAch);
   document.getElementById('achClose').addEventListener('click', closeAch);
   document.getElementById('achModal').addEventListener('click', function (e) { if (e.target === this) closeAch(); });
-  renderAchBtn();
 
   /* ================= 高頻錯字紀錄與弱點特訓 ================= */
   var WEAK_KEY = 'sideTowerTyping_wrongkeys_v1';
-  var weak = loadWeak();           // { keys: { z: { wrong: 8, total: 20 } } }  total = 對該目標字元的總按鍵次數
-  var weakOpen = false;
-  var TRAIN = null;                // 目前的特訓關卡（非特訓時為 null）
+  var weak = { keys: {} };
+  var weakOpen = false, TRAIN = null;
 
-  // 指法提醒：[手, 手指, 補充說明]
   var FINGERS = {
     q: ['左', '小指', '從 A 向上伸'],   w: ['左', '無名指', '從 S 向上伸'], e: ['左', '中指', '從 D 向上伸'],
     r: ['左', '食指', '從 F 向上伸'],   t: ['左', '食指', '從 F 向右上斜伸'],
@@ -1005,8 +1041,6 @@
     '!': '! 需右手小指按住 Shift，再用左手小指按 1',
     '?': '? 需左手小指按住 Shift，再用右手小指按 /'
   };
-
-  // 標點 / 空白的特訓短詞
   var PUNCT_WORDS = {
     '.': ['stop.', 'go on.', 'the end.', 'i see.'],
     ',': ['yes, sir', 'hi, tom', 'well, ok'],
@@ -1015,13 +1049,12 @@
     '?': ['why?', 'what?', 'how so?', 'who?'],
     ' ': ['go on', 'it is', 'a big dog', 'so far', 'my tea', 'up to me']
   };
-
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function curFloor() { return G.customMode ? CUSTOM : (G.training ? TRAIN : FLOORS[G.floor - 1]); }
 
   function loadWeak() {
     try {
-      var d = JSON.parse(localStorage.getItem(WEAK_KEY));
+      var d = JSON.parse(localStorage.getItem(pKey(WEAK_KEY)));
       if (d && d.keys && typeof d.keys === 'object') {
         var clean = {};
         Object.keys(d.keys).forEach(function (k) {
@@ -1033,26 +1066,17 @@
     } catch (e) {}
     return { keys: {} };
   }
-  function saveWeak() {
-    try { localStorage.setItem(WEAK_KEY, JSON.stringify(weak)); } catch (e) {}
-  }
-  function normKey(c) { return /^[A-Z]$/.test(c) ? c.toLowerCase() : c; }       // 大寫與小寫視為同一個鍵
+  function saveWeak() { try { localStorage.setItem(pKey(WEAK_KEY), JSON.stringify(weak)); } catch (e) {} }
+  function normKey(c) { return /^[A-Z]$/.test(c) ? c.toLowerCase() : c; }
   function keyLabel(k) { return k === ' ' ? 'Space' : (/^[a-z]$/.test(k) ? k.toUpperCase() : k); }
-
-  // 每次按鍵（對 / 錯）都以「目標字元」為單位記錄
   function recordKey(target, ok) {
     if (!target) return;
     var k = normKey(target);
     var r = weak.keys[k] || (weak.keys[k] = { wrong: 0, total: 0 });
     r.total++;
-    if (!ok) {
-      r.wrong++;
-      G.wrongMap[k] = (G.wrongMap[k] || 0) + 1;
-    }
+    if (!ok) { r.wrong++; G.wrongMap[k] = (G.wrongMap[k] || 0) + 1; }
     saveWeak();
   }
-
-  // 前 N 大高頻錯字：錯誤次數多者優先，次數相同比錯誤率
   function topWeak(n) {
     return Object.keys(weak.keys).map(function (k) {
       var v = weak.keys[k];
@@ -1061,15 +1085,12 @@
       .sort(function (a, b) { return b.wrong - a.wrong || b.rate - a.rate || (a.k < b.k ? -1 : 1); })
       .slice(0, n);
   }
-
   function tipFor(k) {
     var f = FINGERS[k], L = keyLabel(k);
     if (!f) return L + ' 鍵請對照下方虛擬鍵盤的位置按壓';
     if (typeof f === 'string') return f;
     return L + ' 鍵建議使用' + f[0] + '手' + f[1] + '按壓（' + f[2] + '）';
   }
-
-  /* ---------- 結算畫面：本局錯字最多的字母 ---------- */
   function worstHtml() {
     var m = G.wrongMap, ks = Object.keys(m);
     if (!ks.length) return '<div class="worst ok"><b>✨ 零失誤</b><span>本局沒有按錯任何字母</span></div>';
@@ -1081,7 +1102,7 @@
            '<span class="wtip">💡 ' + esc(tipFor(top[0])) + '</span></div>';
   }
   function resultButtons(victory, last, tr, cm) {
-    if (!tr && !cm && !canEnter(G.floor + 1)) last = true;     // 下一層還不能進入（沒開自由跳關）就不顯示「前往下一層」
+    if (!tr && !cm && !canEnter(G.floor + 1)) last = true;
     var h = '';
     if (cm) {
       h += '<button class="btn primary" id="mRetry" type="button">📝 再戰這組</button>' +
@@ -1098,16 +1119,11 @@
     return h + '<button class="btn" id="mWeak" type="button">📊 錯字分析 / 弱點特訓</button>' +
                '<button class="btn" id="mClose" type="button">關閉</button>';
   }
-
-  /* ---------- 錯字分析面板 ---------- */
   function renderWeak() {
     var list = topWeak(5), tw = 0, tt = 0;
     Object.keys(weak.keys).forEach(function (k) { tw += weak.keys[k].wrong; tt += weak.keys[k].total; });
-    $('weakSummary').textContent = tt
-      ? '累計按鍵 ' + tt + ' 次｜按錯 ' + tw + ' 次｜整體正確率 ' + ((1 - tw / tt) * 100).toFixed(1) + '%'
-      : '';
-    var box = $('weakList');
-    box.innerHTML = '';
+    $('weakSummary').textContent = tt ? '累計按鍵 ' + tt + ' 次｜按錯 ' + tw + ' 次｜整體正確率 ' + ((1 - tw / tt) * 100).toFixed(1) + '%' : '';
+    var box = $('weakList'); box.innerHTML = '';
     if (!list.length) {
       box.innerHTML = '<div class="weakempty">' + (tt ? '🎉 目前沒有任何按錯紀錄，太厲害了！' : '還沒有錯字紀錄，先去打幾場再回來看看吧！') + '</div>';
     } else {
@@ -1123,29 +1139,13 @@
     }
     $('weakTrain').disabled = !list.length;
   }
-  function openWeak() {
-    weakOpen = true;                                         // 開啟期間遊戲暫停、不接收打字
-    renderWeak();
-    $('weakModal').hidden = false;
-    $('weakBtn').blur();
-  }
-  function closeWeak() {
-    weakOpen = false;
-    $('weakModal').hidden = true;
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
-  function resetWeak() {
-    weak = { keys: {} };
-    saveWeak();
-    if (weakOpen) renderWeak();
-  }
+  function openWeak() { weakOpen = true; renderWeak(); $('weakModal').hidden = false; $('weakBtn').blur(); }
+  function closeWeak() { weakOpen = false; $('weakModal').hidden = true; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function resetWeak() { weak = { keys: {} }; saveWeak(); if (weakOpen) renderWeak(); }
 
-  /* ---------- 專屬特訓關卡 ---------- */
   function allWords() {
     var seen = {}, out = [];
-    FLOORS.forEach(function (F) {
-      if (F.type === 'word') F.pool.forEach(function (w) { if (!seen[w]) { seen[w] = 1; out.push(w); } });
-    });
+    FLOORS.forEach(function (F) { if (F.type === 'word') F.pool.forEach(function (w) { if (!seen[w]) { seen[w] = 1; out.push(w); } }); });
     return out;
   }
   function makeDrill(letters) {
@@ -1160,47 +1160,30 @@
     return s;
   }
   function buildTraining() {
-    var top = topWeak(5);
-    if (!top.length) return null;
+    var top = topWeak(5); if (!top.length) return null;
     var keys = top.map(function (x) { return x.k; });
     var letters = keys.filter(function (k) { return /^[a-z;]$/.test(k); });
     var pool = [];
-
-    // 1) 含弱點字母的真實單字：弱點字母密度高者優先
     var scored = allWords().map(function (w) {
       var lw = w.toLowerCase(), s = 0;
       for (var i = 0; i < lw.length; i++) if (keys.indexOf(lw.charAt(i)) !== -1) s++;
       return { w: w, s: s, d: s / lw.length };
     }).filter(function (x) { return x.s > 0; });
-    shuffle(scored);
-    scored.sort(function (a, b) { return b.d - a.d || b.s - a.s; });
+    shuffle(scored); scored.sort(function (a, b) { return b.d - a.d || b.s - a.s; });
     scored.slice(0, 10).forEach(function (x) { pool.push(x.w); });
-
-    // 2) 標點 / 空白：短詞
-    keys.forEach(function (k) {
-      if (PUNCT_WORDS[k]) shuffle(PUNCT_WORDS[k].slice()).slice(0, 3).forEach(function (w) { pool.push(w); });
-    });
-
-    // 3) 連打練習：弱點字母組成的 4 字組合
+    keys.forEach(function (k) { if (PUNCT_WORDS[k]) shuffle(PUNCT_WORDS[k].slice()).slice(0, 3).forEach(function (w) { pool.push(w); }); });
     if (letters.length) {
-      for (var t = 0, got = 0; t < 30 && got < 8; t++) {
-        var d = makeDrill(letters);
-        if (pool.indexOf(d) === -1) { pool.push(d); got++; }
-      }
+      for (var t = 0, got = 0; t < 30 && got < 8; t++) { var d = makeDrill(letters); if (pool.indexOf(d) === -1) { pool.push(d); got++; } }
     }
     if (!pool.length) pool.push(keys.map(function (k) { return k + k; }).join('').slice(0, 6));
-
     var label = keys.map(keyLabel).join('、');
-    return { name: '弱點特訓靶', icon: '🎯', color: '#f59e0b', hp: 1500, type: 'word', speed: 2.2,
-             pool: pool, theme: '弱點特訓', desc: '專攻你的高頻錯字：' + label, keysLabel: label, training: true };
+    return { name: '弱點特訓靶', icon: '🎯', color: '#f59e0b', hp: 1500, type: 'word', speed: 2.2, pool: pool, theme: '弱點特訓', desc: '專攻你的高頻錯字：' + label, keysLabel: label, training: true };
   }
   function startTraining() {
     if (!topWeak(5).length) return;
     if (G.state === 'playing' && !confirm('目前的戰鬥將會中斷，確定要進入弱點特訓嗎？')) return;
-    closeWeak();
-    loadFloor(0, true);
+    closeWeak(); loadFloor(0, true);
   }
-
   $('weakBtn').addEventListener('click', openWeak);
   $('weakClose').addEventListener('click', closeWeak);
   $('weakTrain').addEventListener('click', startTraining);
@@ -1213,64 +1196,48 @@
     normal: { label: '標準', hp: 1600, speed: 2.3, color: '#60a5fa' },
     hard:   { label: '挑戰', hp: 2800, speed: 3.1, color: '#f472b6' }
   };
-  var customStore = loadCustomStore();
-  var customOpen = false;
-  var CUSTOM = null;
-  var activeCustomDeck = null;
-  var editingDeckId = null;
+  var customStore = { decks: [] };
+  var customOpen = false, CUSTOM = null, activeCustomDeck = null, editingDeckId = null;
 
   function loadCustomStore() {
     try {
-      var d = JSON.parse(localStorage.getItem(CUSTOM_KEY));
+      var d = JSON.parse(localStorage.getItem(pKey(CUSTOM_KEY)));
       if (d && Array.isArray(d.decks)) {
         return {
-          decks: d.decks.filter(function (x) {
-            return x && typeof x.name === 'string' && Array.isArray(x.items) && x.items.length > 0;
-          }).map(function (x) {
-            return {
-              id: x.id || ('cd_' + Math.random().toString(36).slice(2, 9)),
-              name: x.name.trim().slice(0, 40) || '未命名題組',
-              type: x.type === 'sentence' ? 'sentence' : 'word',
-              diff: CUSTOM_DIFFS[x.diff] ? x.diff : 'normal',
-              items: x.items.map(String).map(function (s) { return s.trim(); }).filter(Boolean),
-              updatedAt: Number(x.updatedAt) || Date.now()
-            };
-          })
+          decks: d.decks.filter(function (x) { return x && typeof x.name === 'string' && Array.isArray(x.items) && x.items.length > 0; })
+            .map(function (x) {
+              return {
+                id: x.id || ('cd_' + Math.random().toString(36).slice(2, 9)),
+                name: x.name.trim().slice(0, 40) || '未命名題組',
+                type: x.type === 'sentence' ? 'sentence' : 'word',
+                diff: CUSTOM_DIFFS[x.diff] ? x.diff : 'normal',
+                items: x.items.map(String).map(function (s) { return s.trim(); }).filter(Boolean),
+                updatedAt: Number(x.updatedAt) || Date.now()
+              };
+            })
         };
       }
     } catch (e) {}
     return { decks: [] };
   }
-  function saveCustomStore() {
-    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customStore)); } catch (e) {}
-  }
-  function normalizeCustomText(s) {
-    return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–|—/g, '-').replace(/\s+/g, ' ').trim();
-  }
+  function saveCustomStore() { try { localStorage.setItem(pKey(CUSTOM_KEY), JSON.stringify(customStore)); } catch (e) {} }
+  function normalizeCustomText(s) { return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–|—/g, '-').replace(/\s+/g, ' ').trim(); }
   function parseCustomItems(raw, type) {
-    var parts = type === 'sentence'
-      ? String(raw || '').split(/\r?\n+/)
-      : String(raw || '').split(/[\r\n,，;；]+/);
+    var parts = type === 'sentence' ? String(raw || '').split(/\r?\n+/) : String(raw || '').split(/[\r\n,，;；]+/);
     var seen = {}, items = [], skippedInvalid = 0, skippedDup = 0;
     parts.forEach(function (p) {
-      var s = normalizeCustomText(p);
-      if (!s) return;
+      var s = normalizeCustomText(p); if (!s) return;
       if (!/^[\x20-\x7E]+$/.test(s)) { skippedInvalid++; return; }
       var key = type === 'sentence' ? s : s.toLowerCase();
       if (seen[key]) { skippedDup++; return; }
-      seen[key] = 1;
-      items.push(s);
+      seen[key] = 1; items.push(s);
     });
     return { items: items, skippedInvalid: skippedInvalid, skippedDup: skippedDup };
   }
   function updateCustomPreview() {
     var res = parseCustomItems($('cItems').value, $('cType').value);
     var el = $('cPreview');
-    if (!$('cItems').value.trim()) {
-      el.className = 'cpreview';
-      el.textContent = '請輸入至少 1 個英文單字或句子。';
-      return;
-    }
+    if (!$('cItems').value.trim()) { el.className = 'cpreview'; el.textContent = '請輸入至少 1 個英文單字或句子。'; return; }
     if (!res.items.length) {
       el.className = 'cpreview err';
       el.textContent = '⚠ 找不到可用的半形英文題目' + (res.skippedInvalid ? '（已略過 ' + res.skippedInvalid + ' 筆含中文／全形字元的項目）' : '') + '。';
@@ -1279,60 +1246,38 @@
     var msg = '將收錄 ' + res.items.length + ' 題';
     if (res.skippedDup) msg += '，略過 ' + res.skippedDup + ' 筆重複';
     if (res.skippedInvalid) msg += '，⚠ 略過 ' + res.skippedInvalid + ' 筆含非英文半形字元的項目';
-    el.className = 'cpreview ' + (res.skippedInvalid ? 'warn' : 'ok');
-    el.textContent = msg + '。';
+    el.className = 'cpreview ' + (res.skippedInvalid ? 'warn' : 'ok'); el.textContent = msg + '。';
   }
   function resetCustomEditor() {
-    editingDeckId = null;
-    $('customEditorTitle').textContent = '➕ 新增題組';
-    $('cName').value = '';
-    $('cType').value = 'word';
-    $('cDiff').value = 'normal';
-    $('cItems').value = '';
-    $('cSaveBtn').textContent = '💾 僅儲存題組';
-    updateCustomPreview();
+    editingDeckId = null; $('customEditorTitle').textContent = '➕ 新增題組';
+    $('cName').value = ''; $('cType').value = 'word'; $('cDiff').value = 'normal'; $('cItems').value = '';
+    $('cSaveBtn').textContent = '💾 僅儲存題組'; updateCustomPreview();
   }
   function fillCustomEditor(deck) {
-    editingDeckId = deck.id;
-    $('customEditorTitle').textContent = '✏ 編輯題組：' + deck.name;
-    $('cName').value = deck.name;
-    $('cType').value = deck.type;
-    $('cDiff').value = deck.diff;
-    $('cItems').value = deck.items.join('\n');
-    $('cSaveBtn').textContent = '💾 更新題組';
-    updateCustomPreview();
-    $('cName').focus();
+    editingDeckId = deck.id; $('customEditorTitle').textContent = '✏ 編輯題組：' + deck.name;
+    $('cName').value = deck.name; $('cType').value = deck.type; $('cDiff').value = deck.diff; $('cItems').value = deck.items.join('\n');
+    $('cSaveBtn').textContent = '💾 更新題組'; updateCustomPreview(); $('cName').focus();
   }
   function renderCustomList() {
-    var box = $('customDeckList');
-    box.innerHTML = '';
+    var box = $('customDeckList'); box.innerHTML = '';
     if (!customStore.decks.length) {
-      box.innerHTML = '<div class="custom-empty">目前還沒有自訂題組，在下方貼上英文單字或句子就能建立第一個專屬 Boss！</div>';
-      return;
+      box.innerHTML = '<div class="custom-empty">目前還沒有自訂題組，在下方貼上英文單字或句子就能建立第一個專屬 Boss！</div>'; return;
     }
     customStore.decks.forEach(function (deck) {
       var diff = CUSTOM_DIFFS[deck.diff] || CUSTOM_DIFFS.normal;
-      var d = document.createElement('div');
-      d.className = 'cdeck';
+      var d = document.createElement('div'); d.className = 'cdeck';
       var typeLab = deck.type === 'sentence' ? '完整句子' : '單字 / 短詞';
-      d.innerHTML =
-        '<div class="cdeck-info">' +
-          '<div class="cdeck-name">' + esc(deck.name) + '</div>' +
-          '<div class="cdeck-meta">' + typeLab + '｜' + deck.items.length + ' 題｜難度：' + diff.label + '（' + diff.hp + ' HP）</div>' +
-        '</div>' +
-        '<div class="cdeck-actions">' +
-          '<button class="mini play" type="button" data-act="play">開始挑戰</button>' +
-          '<button class="mini" type="button" data-act="edit">編輯</button>' +
-          '<button class="mini del" type="button" data-act="del">刪除</button>' +
-        '</div>';
+      d.innerHTML = '<div class="cdeck-info"><div class="cdeck-name">' + esc(deck.name) + '</div>' +
+        '<div class="cdeck-meta">' + typeLab + '｜' + deck.items.length + ' 題｜難度：' + diff.label + '（' + diff.hp + ' HP）</div></div>' +
+        '<div class="cdeck-actions"><button class="mini play" type="button" data-act="play">開始挑戰</button>' +
+        '<button class="mini" type="button" data-act="edit">編輯</button>' +
+        '<button class="mini del" type="button" data-act="del">刪除</button></div>';
       d.querySelector('[data-act="play"]').addEventListener('click', function () { startCustomDeck(deck); });
       d.querySelector('[data-act="edit"]').addEventListener('click', function () { fillCustomEditor(deck); });
       d.querySelector('[data-act="del"]').addEventListener('click', function () {
         if (!confirm('確定要刪除題組「' + deck.name + '」嗎？')) return;
         customStore.decks = customStore.decks.filter(function (x) { return x.id !== deck.id; });
-        saveCustomStore();
-        if (editingDeckId === deck.id) resetCustomEditor();
-        renderCustomList();
+        saveCustomStore(); if (editingDeckId === deck.id) resetCustomEditor(); renderCustomList();
       });
       box.appendChild(d);
     });
@@ -1341,23 +1286,15 @@
     var type = $('cType').value === 'sentence' ? 'sentence' : 'word';
     var diff = CUSTOM_DIFFS[$('cDiff').value] ? $('cDiff').value : 'normal';
     var parsed = parseCustomItems($('cItems').value, type);
-    if (!parsed.items.length) {
-      updateCustomPreview();
-      $('cItems').focus();
-      return null;
-    }
+    if (!parsed.items.length) { updateCustomPreview(); $('cItems').focus(); return null; }
     var name = $('cName').value.trim().slice(0, 40) || ('我的' + (type === 'sentence' ? '句子' : '單字') + '題庫 #' + (customStore.decks.length + 1));
     var deck;
     if (editingDeckId) {
       for (var i = 0; i < customStore.decks.length; i++) {
         if (customStore.decks[i].id === editingDeckId) {
-          customStore.decks[i].name = name;
-          customStore.decks[i].type = type;
-          customStore.decks[i].diff = diff;
-          customStore.decks[i].items = parsed.items;
-          customStore.decks[i].updatedAt = Date.now();
-          deck = customStore.decks[i];
-          break;
+          customStore.decks[i].name = name; customStore.decks[i].type = type; customStore.decks[i].diff = diff;
+          customStore.decks[i].items = parsed.items; customStore.decks[i].updatedAt = Date.now();
+          deck = customStore.decks[i]; break;
         }
       }
     }
@@ -1365,35 +1302,23 @@
       deck = { id: 'cd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name, type: type, diff: diff, items: parsed.items, updatedAt: Date.now() };
       customStore.decks.unshift(deck);
     }
-    saveCustomStore();
-    renderCustomList();
-    resetCustomEditor();
-    return deck;
+    saveCustomStore(); renderCustomList(); resetCustomEditor(); return deck;
   }
   function buildCustomFloor(deck) {
     var diff = CUSTOM_DIFFS[deck.diff] || CUSTOM_DIFFS.normal;
     var preview = deck.items.slice(0, 3).join(', ') + (deck.items.length > 3 ? '…' : '');
-    return {
-      name: deck.name, icon: '📝', color: diff.color, hp: diff.hp,
-      type: deck.type, speed: diff.speed, pool: deck.items.slice(),
-      theme: '自訂題庫（' + diff.label + '）',
-      desc: '共 ' + deck.items.length + ' 題：' + preview,
-      custom: true
-    };
+    return { name: deck.name, icon: '📝', color: diff.color, hp: diff.hp, type: deck.type, speed: diff.speed, pool: deck.items.slice(), theme: '自訂題庫（' + diff.label + '）', desc: '共 ' + deck.items.length + ' 題：' + preview, custom: true };
   }
   function startCustomDeck(deck) {
     if (!deck || !deck.items || !deck.items.length) return;
     if (G.state === 'playing' && !confirm('目前的戰鬥將會中斷，確定要進入自訂題庫「' + deck.name + '」嗎？')) return;
-    closeCustom();
-    loadFloor(0, false, deck);
+    closeCustom(); loadFloor(0, false, deck);
   }
   function exportCustomDecks() {
     if (!customStore.decks.length) { alert('目前沒有可匯出的自訂題組。'); return; }
     var blob = new Blob([JSON.stringify({ app: 'SIDE-TOWER.EXE', version: 1, decks: customStore.decks }, null, 2)], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = 'side-tower-custom-decks.json';
-    document.body.appendChild(a); a.click(); a.remove();
+    var url = URL.createObjectURL(blob); var a = document.createElement('a');
+    a.href = url; a.download = 'side-tower-custom-decks.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
   function importCustomFile(file) {
@@ -1408,22 +1333,15 @@
           list.forEach(function (x) {
             if (!x || !Array.isArray(x.items)) return;
             var type = x.type === 'sentence' ? 'sentence' : 'word';
-            var parsed = parseCustomItems(x.items.join('\n'), type);
-            if (!parsed.items.length) return;
+            var parsed = parseCustomItems(x.items.join('\n'), type); if (!parsed.items.length) return;
             customStore.decks.unshift({
               id: 'cd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
               name: String(x.name || '匯入題組').trim().slice(0, 40) || '匯入題組',
-              type: type,
-              diff: CUSTOM_DIFFS[x.diff] ? x.diff : 'normal',
-              items: parsed.items,
-              updatedAt: Date.now()
+              type: type, diff: CUSTOM_DIFFS[x.diff] ? x.diff : 'normal', items: parsed.items, updatedAt: Date.now()
             });
             added++;
           });
-        } catch (e) {
-          alert('JSON 格式無法讀取，請確認檔案是否正確。');
-          return;
-        }
+        } catch (e) { alert('JSON 格式無法讀取，請確認檔案是否正確。'); return; }
       } else {
         var parsedTxt = parseCustomItems(text, 'sentence');
         if (parsedTxt.items.length) {
@@ -1431,101 +1349,56 @@
           customStore.decks.unshift({
             id: 'cd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             name: file.name.replace(/\.[^.]+$/, '').slice(0, 40) || '匯入題組',
-            type: isSent ? 'sentence' : 'word',
-            diff: 'normal',
-            items: parsedTxt.items,
-            updatedAt: Date.now()
+            type: isSent ? 'sentence' : 'word', diff: 'normal', items: parsedTxt.items, updatedAt: Date.now()
           });
           added = 1;
         }
       }
       if (!added) { alert('檔案中沒有找到可用的英文題目。'); return; }
-      saveCustomStore();
-      renderCustomList();
-      alert('成功匯入 ' + added + ' 個題組！');
+      saveCustomStore(); renderCustomList(); alert('成功匯入 ' + added + ' 個題組！');
     };
     reader.readAsText(file, 'utf-8');
   }
-  function openCustom() {
-    customOpen = true;
-    renderCustomList();
-    updateCustomPreview();
-    $('customModal').hidden = false;
-    $('customBtn').blur();
-  }
-  function closeCustom() {
-    customOpen = false;
-    $('customModal').hidden = true;
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
+  function openCustom() { customOpen = true; renderCustomList(); updateCustomPreview(); $('customModal').hidden = false; $('customBtn').blur(); }
+  function closeCustom() { customOpen = false; $('customModal').hidden = true; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   $('customBtn').addEventListener('click', openCustom);
   $('customClose').addEventListener('click', closeCustom);
   $('customModal').addEventListener('click', function (e) { if (e.target === this) closeCustom(); });
   $('cType').addEventListener('change', updateCustomPreview);
   $('cItems').addEventListener('input', updateCustomPreview);
-  $('cSaveBtn').addEventListener('click', function () {
-    var d = saveDeckFromEditor();
-    if (d) $('cPreview').textContent = '✅ 已儲存題組「' + d.name + '」（' + d.items.length + ' 題）！';
-  });
-  $('cSavePlayBtn').addEventListener('click', function () {
-    var d = saveDeckFromEditor();
-    if (d) startCustomDeck(d);
-  });
+  $('cSaveBtn').addEventListener('click', function () { var d = saveDeckFromEditor(); if (d) $('cPreview').textContent = '✅ 已儲存題組「' + d.name + '」（' + d.items.length + ' 題）！'; });
+  $('cSavePlayBtn').addEventListener('click', function () { var d = saveDeckFromEditor(); if (d) startCustomDeck(d); });
   $('cClearBtn').addEventListener('click', resetCustomEditor);
   $('cExportBtn').addEventListener('click', exportCustomDecks);
   $('cImportBtn').addEventListener('click', function () { $('cImportFile').click(); });
-  $('cImportFile').addEventListener('change', function () {
-    importCustomFile(this.files && this.files[0]);
-    this.value = '';
-  });
+  $('cImportFile').addEventListener('change', function () { importCustomFile(this.files && this.files[0]); this.value = ''; });
 
   /* ================= 自由跳關 ================= */
   var FREE_KEY = 'sideTowerTyping_freejump';
   var freeJump = false;
-  try { freeJump = localStorage.getItem(FREE_KEY) === '1'; } catch (e) {}
-
-  // 這一層能不能進入：已解鎖、已擊敗過、目前所在的樓層，或開啟了自由跳關
-  function canEnter(n) {
-    if (n < 1 || n > FLOORS.length) return false;
-    return n <= progress.unlocked || freeJump || progress.cleared.indexOf(n) !== -1 || n === G.floor;
-  }
-  function saveFree() {
-    try { localStorage.setItem(FREE_KEY, freeJump ? '1' : '0'); } catch (e) {}
-  }
+  function canEnter(n) { if (n < 1 || n > FLOORS.length) return false; return n <= progress.unlocked || freeJump || progress.cleared.indexOf(n) !== -1 || n === G.floor; }
+  function saveFree() { try { localStorage.setItem(pKey(FREE_KEY), freeJump ? '1' : '0'); } catch (e) {} }
   function renderFreeBtn() {
     var b = document.getElementById('freeBtn');
     b.textContent = freeJump ? '🔓 自由跳關：開' : '🔒 自由跳關：關';
-    b.classList.toggle('on', freeJump);
-    b.setAttribute('aria-pressed', freeJump ? 'true' : 'false');
+    b.classList.toggle('on', freeJump); b.setAttribute('aria-pressed', freeJump ? 'true' : 'false');
   }
-  function toggleFree() {
-    freeJump = !freeJump;
-    saveFree();
-    renderFreeBtn();
-    renderTower();
-    document.getElementById('freeBtn').blur();
-  }
-  function resetFree() {
-    freeJump = false;
-    saveFree();
-    renderFreeBtn();
-  }
-  // 擊敗 Boss 後推進解鎖進度。靠自由跳關打贏「還沒解鎖」的樓層時，只記錄該層通關，不會連帶解鎖前面跳過的樓層
+  function toggleFree() { freeJump = !freeJump; saveFree(); renderFreeBtn(); renderTower(); document.getElementById('freeBtn').blur(); }
+  function resetFree() { freeJump = false; saveFree(); renderFreeBtn(); }
   function advanceUnlock() {
     if (G.floor > progress.unlocked) return;
     if (G.floor < FLOORS.length && progress.unlocked < G.floor + 1) progress.unlocked = G.floor + 1;
-    while (progress.unlocked < FLOORS.length && progress.cleared.indexOf(progress.unlocked) !== -1) progress.unlocked++;   // 下一層若早已擊敗過就繼續往後推
+    while (progress.unlocked < FLOORS.length && progress.cleared.indexOf(progress.unlocked) !== -1) progress.unlocked++;
   }
   document.getElementById('freeBtn').addEventListener('click', toggleFree);
-  renderFreeBtn();
 
   /* ================= 每層歷史最佳紀錄 ================= */
   var BEST_KEY = 'sideTowerTyping_best_v1';
-  var best = loadBest();                                     // { "1": { bestTime, bestAcc, bestDps } }
+  var best = {};
   function loadBest() {
     var out = {};
     try {
-      var d = JSON.parse(localStorage.getItem(BEST_KEY));
+      var d = JSON.parse(localStorage.getItem(pKey(BEST_KEY)));
       if (d && typeof d === 'object') Object.keys(d).forEach(function (k) {
         var v = d[k];
         if (v && Number(v.bestTime) > 0) out[k] = { bestTime: Number(v.bestTime), bestAcc: Number(v.bestAcc) || 0, bestDps: Number(v.bestDps) || 0 };
@@ -1533,13 +1406,9 @@
     } catch (e) {}
     return out;
   }
-  function saveBest() { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {} }
+  function saveBest() { try { localStorage.setItem(pKey(BEST_KEY), JSON.stringify(best)); } catch (e) {} }
   function fmtTime(sec) { var m = Math.floor(sec / 60), s = Math.floor(sec % 60); return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
-  function bestText(n) {
-    var b = best[n];
-    return b ? '最短 ' + fmtTime(b.bestTime) + '｜最高正確率 ' + b.bestAcc.toFixed(1) + '%｜最高 DPS ' + b.bestDps : '尚無紀錄';
-  }
-  // 回傳這次刷新了哪些紀錄（首次通關回傳 ['首次通關']）
+  function bestText(n) { var b = best[n]; return b ? '最短 ' + fmtTime(b.bestTime) + '｜最高正確率 ' + b.bestAcc.toFixed(1) + '%｜最高 DPS ' + b.bestDps : '尚無紀錄'; }
   function updateBest(floor, time, acc, dps) {
     var b = best[floor], rec = [];
     if (!b) { best[floor] = { bestTime: time, bestAcc: acc, bestDps: dps }; rec.push('首次通關'); }
@@ -1548,8 +1417,7 @@
       if (acc > b.bestAcc) { b.bestAcc = acc; rec.push('最高正確率'); }
       if (dps > b.bestDps) { b.bestDps = dps; rec.push('最高 DPS'); }
     }
-    saveBest();
-    return rec;
+    saveBest(); return rec;
   }
   function resetBest() { best = {}; saveBest(); }
 
@@ -1558,26 +1426,15 @@
   var BLIND_MULT = 1.2;
   var NOTE_DEFAULT = '用實體鍵盤輸入目標文字：敲對擊退 Boss，完成單字大擊退＋爆擊；打錯字 Boss 會前進 2%；Boss 撞到水晶每秒扣 20 HP｜鍵盤顏色：青＝左手、綠＝右手';
   var blind = false;
-  try { blind = localStorage.getItem(BLIND_KEY) === '1'; } catch (e) {}
   function renderBlind() {
     var b = $('blindBtn');
     b.textContent = blind ? '盲打模式：開 ×1.2' : '盲打模式：關';
-    b.classList.toggle('on', blind);
-    b.setAttribute('aria-pressed', blind ? 'true' : 'false');
+    b.classList.toggle('on', blind); b.setAttribute('aria-pressed', blind ? 'true' : 'false');
     $('keyboard').classList.toggle('kb-off', blind);
     $('note').textContent = blind ? '盲打模式開啟中：虛擬鍵盤已隱藏，攻擊傷害 ×1.2（仍保留指法與 Shift 文字提示）' : NOTE_DEFAULT;
   }
-  function toggleBlind() {
-    blind = !blind;
-    try { localStorage.setItem(BLIND_KEY, blind ? '1' : '0'); } catch (e) {}
-    renderBlind();
-    $('blindBtn').blur();
-  }
-  function resetBlind() {
-    blind = false;
-    try { localStorage.setItem(BLIND_KEY, '0'); } catch (e) {}
-    renderBlind();
-  }
+  function toggleBlind() { blind = !blind; try { localStorage.setItem(pKey(BLIND_KEY), blind ? '1' : '0'); } catch (e) {} renderBlind(); $('blindBtn').blur(); }
+  function resetBlind() { blind = false; try { localStorage.setItem(pKey(BLIND_KEY), '0'); } catch (e) {} renderBlind(); }
 
   /* ================= 暫停 ================= */
   function renderPause() {
@@ -1587,68 +1444,43 @@
   }
   function setPaused(p) {
     if (p && G.state !== 'playing') return;
-    G.paused = !!p;
-    renderPause();
+    G.paused = !!p; renderPause();
     if (p) stopBgm(); else if (bgmWanted) startBgm();
   }
   function togglePause() { setPaused(!G.paused); }
 
-  /* ================= 複製戰績 ================= */
   function copyText(text, btn) {
     var label = btn.textContent;
     function ok() { btn.textContent = '已複製！'; setTimeout(function () { btn.textContent = label; }, 1500); }
     function fallback() {
       try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.style.cssText = 'position:fixed;left:-999px;top:0;opacity:0';
-        document.body.appendChild(ta); ta.select();
-        var r = document.execCommand('copy'); ta.remove();
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); ta.remove();
         if (r) ok(); else window.prompt('請按 Ctrl+C 複製戰績：', text);
       } catch (e) { window.prompt('請按 Ctrl+C 複製戰績：', text); }
     }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); return; }
-    } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); return; } } catch (e) {}
     fallback();
   }
 
   /* ================= 遊戲參數 ================= */
-  var BASE_DMG = 10;          // 每敲對一個字母的基礎傷害
-  var WORD_BONUS = 20;        // 完成單字：長度 × 20 爆擊傷害
-  var PLAYER_MAX = 100;       // 水晶血量
-  var CONTACT_DMG = 20;       // Boss 接觸時每秒傷害
-  var KB_SMALL = 0.8;         // 敲對一個字母的微幅擊退（佔整段路程 %）
-
+  var BASE_DMG = 10, WORD_BONUS = 20, PLAYER_MAX = 100, CONTACT_DMG = 20, KB_SMALL = 0.8;
   var FLOORS = [
-    { name: '實習小魔王', icon: '👾', color: '#a78bfa', hp: 100,   type: 'char', speed: 2.0,
-      chars: 'fjasdkl;',
-      theme: '基礎主列', desc: 'F J A S D K L ;（單字母）' },
-    { name: '鋼鐵巨蛛',   icon: '🕷️', color: '#94a3b8', hp: 500,   type: 'char', speed: 2.2,
-      chars: 'fjasdkl;gh',
-      theme: '主列全範圍', desc: '加入 G、H（單字母）' },
-    { name: '暗影狂狼',   icon: '🐺', color: '#60a5fa', hp: 1000,  type: 'word', speed: 2.4,
-      theme: '主列簡單單字', desc: 'ask, dad, fall, glad, half…',
+    { name: '實習小魔王', icon: '👾', color: '#a78bfa', hp: 100,   type: 'char', speed: 2.0, chars: 'fjasdkl;', theme: '基礎主列', desc: 'F J A S D K L ;（單字母）' },
+    { name: '鋼鐵巨蛛',   icon: '🕷️', color: '#94a3b8', hp: 500,   type: 'char', speed: 2.2, chars: 'fjasdkl;gh', theme: '主列全範圍', desc: '加入 G、H（單字母）' },
+    { name: '暗影狂狼',   icon: '🐺', color: '#60a5fa', hp: 1000,  type: 'word', speed: 2.4, theme: '主列簡單單字', desc: 'ask, dad, fall, glad, half…',
       pool: ['ask','dad','fall','glad','sad','lad','gas','has','had','hall','flag','lash','dash','half','gall','gash','hash','lass','slag','add','all','ash','flask','salad','jag','lag','sag','fad','gag','hag','slash','glass','flash','shall','alfalfa'] },
-    { name: '煉獄惡魔',   icon: '👹', color: '#f97316', hp: 2000,  type: 'char', speed: 2.8,
-      chars: 'qwertyuiopqwertyuiopasdfjkl',
-      theme: '上列鍵加入', desc: 'Q W E R T Y U I O P（單字元，混合主列）' },
-    { name: '機械飛龍',   icon: '🐉', color: '#22d3ee', hp: 3500,  type: 'word', speed: 2.8,
-      theme: '主列+上列單字', desc: 'tree, water, store, quiet…',
+    { name: '煉獄惡魔',   icon: '👹', color: '#f97316', hp: 2000,  type: 'char', speed: 2.8, chars: 'qwertyuiopqwertyuiopasdfjkl', theme: '上列鍵加入', desc: 'Q W E R T Y U I O P（單字元，混合主列）' },
+    { name: '機械飛龍',   icon: '🐉', color: '#22d3ee', hp: 3500,  type: 'word', speed: 2.8, theme: '主列+上列單字', desc: 'tree, water, store, quiet…',
       pool: ['tree','water','quiet','store','paper','write','three','quote','power','tired','their','would','light','right','sleep','thirty','sweet','yellow','flower','people','weight','turkey','early','earth','first','great','house','large','party','query','radio','short','story','study','today','white','world','after','heart','order','outer','plate','sugar','total','title','trial','upper','youth'] },
-    { name: '深海巨妖',   icon: '🐙', color: '#38bdf8', hp: 5500,  type: 'char', speed: 3.2,
-      chars: 'zxcvbnmzxcvbnmasdfjklqweruiop',
-      theme: '下列鍵加入', desc: 'Z X C V B N M（單字元，混合複習）' },
-    { name: '時空泰坦',   icon: '🗿', color: '#a3a3a3', hp: 8000,  type: 'word', speed: 3.2,
-      theme: '全鍵盤基礎單字', desc: 'system, computer, keyboard…',
+    { name: '深海巨妖',   icon: '🐙', color: '#38bdf8', hp: 5500,  type: 'char', speed: 3.2, chars: 'zxcvbnmzxcvbnmasdfjklqweruiop', theme: '下列鍵加入', desc: 'Z X C V B N M（單字元，混合複習）' },
+    { name: '時空泰坦',   icon: '🗿', color: '#a3a3a3', hp: 8000,  type: 'word', speed: 3.2, theme: '全鍵盤基礎單字', desc: 'system, computer, keyboard…',
       pool: ['apple','banana','system','computer','keyboard','window','orange','python','mouse','screen','quick','jumps','zebra','number','folder','planet','bridge','galaxy','island','frozen','dragon','cabinet','hockey','monitor','battery','network','library','picture','journey','browser','button','camera','canvas','charge','circle','cookie','cursor','design','energy','engine','export','filter','format','future','garden','global','guitar','header','import','kernel','laptop','launch','leader','matrix','memory','method','mobile','module','museum','notion'] },
-    { name: '混沌邪神',   icon: '👁️', color: '#e879f9', hp: 12000, type: 'word', speed: 3.4,
-      theme: '進階長單字', desc: 'technology, development, algorithm…',
+    { name: '混沌邪神',   icon: '👁️', color: '#e879f9', hp: 12000, type: 'word', speed: 3.4, theme: '進階長單字', desc: 'technology, development, algorithm…',
       pool: ['application','technology','development','JavaScript','programming','algorithm','interface','framework','database','security','browser','function','variable','internet','software','hardware','animation','developer','community','adventure','keyboard','practice','architecture','authentication','background','challenge','component','conference','connection','controller','cyberpunk','dashboard','deployment','dictionary','encryption','environment','experience','expression','generation','highlight','implementation','information','innovation','instruction','integration','interaction','javascript','knowledge','maintenance','management','measurement','performance','permission','persistence','placeholder','productivity','progression','repository','responsive','simulation','statistics','stylesheet','synchronization','tournament','transition','translation','university','validation','vocabulary','workspace'] },
-    { name: '末日騎士',   icon: '🏇', color: '#f87171', hp: 18000, type: 'sentence', speed: 3.4,
-      theme: '英文短句連擊', desc: '簡單英文短句（含空格）',
+    { name: '末日騎士',   icon: '🏇', color: '#f87171', hp: 18000, type: 'sentence', speed: 3.4, theme: '英文短句連擊', desc: '簡單英文短句（含空格）',
       pool: ['hello world.','practice makes perfect.','keep calm and code on.','typing is fun.','learn to type fast.','never give up.','i love coding.','good luck, have fun.','see you tomorrow.','stay curious.','magic is in the keys.','the tower is tall.','focus on accuracy first.','speed comes with time.','press every key gently.','keep your hands home.','eyes on the screen.','you are doing great.','take a deep breath.','one step at a time.','small habits build skill.','aim for zero errors.','enjoy the rhythm.','ready for the next wave.','knock the boss back.','protect your crystal.','level up your speed.','build muscle memory.','stay steady under fire.','every keystroke counts.'] },
-    { name: '高塔終極魔王', icon: '👑', color: '#fbbf24', hp: 25000, type: 'sentence', speed: 3.6,
-      theme: '長句終極決戰', desc: '完整英文句子（大寫與標點）',
+    { name: '高塔終極魔王', icon: '👑', color: '#fbbf24', hp: 25000, type: 'sentence', speed: 3.6, theme: '長句終極決戰', desc: '完整英文句子（大寫與標點）',
       pool: [
         "The quick brown fox jumps over the lazy dog.",
         "Hello, my name is Alex. Nice to meet you!",
@@ -1680,10 +1512,10 @@
 
   /* ================= 進度儲存 ================= */
   var STORE_KEY = 'sideTowerTyping_v1';
-  var progress = loadProgress();
+  var progress = { unlocked: 1, cleared: [] };
   function loadProgress() {
     try {
-      var d = JSON.parse(localStorage.getItem(STORE_KEY));
+      var d = JSON.parse(localStorage.getItem(pKey(STORE_KEY)));
       if (d && typeof d.unlocked === 'number') {
         d.unlocked = Math.min(Math.max(d.unlocked, 1), FLOORS.length);
         d.cleared = Array.isArray(d.cleared) ? d.cleared : [];
@@ -1694,7 +1526,7 @@
   }
   function saveProgress() {
     var ok = true;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { ok = false; }
+    try { localStorage.setItem(pKey(STORE_KEY), JSON.stringify(progress)); } catch (e) { ok = false; }
     renderSaveState(ok, true);
   }
 
@@ -1715,22 +1547,18 @@
   function $(id) { return document.getElementById(id); }
 
   function buildKeyboard() {
-    var kb = $('keyboard');
-    kb.innerHTML = '';
+    var kb = $('keyboard'); kb.innerHTML = '';
     ROWS.forEach(function (row) {
-      var r = document.createElement('div');
-      r.className = 'krow';
+      var r = document.createElement('div'); r.className = 'krow';
       row.forEach(function (k) {
         var id = k[0], d = document.createElement('div');
         if (id === 'spacer') d.className = 'spacer';
         else {
-          d.className = 'key';
-          d.textContent = k[1] || (/^[a-z]$/.test(id) ? id.toUpperCase() : id);
+          d.className = 'key'; d.textContent = k[1] || (/^[a-z]$/.test(id) ? id.toUpperCase() : id);
           if (id === 'f' || id === 'j') d.classList.add('hk');
           keyEls[id] = d;
         }
-        d.style.setProperty('--f', k[2] || 1);
-        r.appendChild(d);
+        d.style.setProperty('--f', k[2] || 1); r.appendChild(d);
       });
       kb.appendChild(r);
     });
@@ -1741,13 +1569,11 @@
     return { base: c, shift: false };
   }
   function flashKey(k, cls) {
-    var el = keyEls[keyInfo(k).base];
-    if (!el) return;
-    el.classList.add(cls);
-    setTimeout(function () { el.classList.remove(cls); }, 160);
+    var el = keyEls[keyInfo(k).base]; if (!el) return;
+    el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, 160);
   }
-  var imeAt = 0, capsOn = false;                             // 中文輸入法 / Caps Lock 警告狀態
-  function fingerText(c) {                                   // 目前這個字元的建議指法（複用 FINGERS）
+  var imeAt = 0, capsOn = false;
+  function fingerText(c) {
     if (c === ' ') return '指法：Space 鍵用大拇指（左右手皆可）';
     var info = keyInfo(c), f = FINGERS[info.base];
     if (!Array.isArray(f)) return '指法：請對照下方鍵盤位置';
@@ -1756,8 +1582,7 @@
     return t;
   }
   function updateHint() {
-    var h = $('shiftHint');
-    h.className = ''; h.textContent = '';
+    var h = $('shiftHint'); h.className = ''; h.textContent = '';
     if (imeAt && Date.now() - imeAt < 5000) { h.textContent = '⚠ 偵測到中文輸入法，請切換為半形英文！'; h.className = 'ime'; return; }
     if (capsOn && G.state === 'playing') { h.textContent = '⚠ Caps Lock 已開啟，請先關閉！'; return; }
     var c = G.state === 'over' ? '' : G.text.charAt(G.pos);
@@ -1785,22 +1610,12 @@
   /* ================= 狀態 ================= */
   var G = {
     training: false, customMode: false, wrongMap: {}, paused: false, rage: false, newRec: [],
-    floor: 1, state: 'ready',                 // ready | playing | over
-    bossHp: 0, bossMax: 0,
-    bossPos: 0, bossVis: 0,                   // 0（出生點）~ 100（碰到玩家）
-    hp: PLAYER_MAX, contactTimer: 0,
-    text: '', pos: 0, spans: [], err: false,
+    floor: 1, state: 'ready', bossHp: 0, bossMax: 0, bossPos: 0, bossVis: 0,
+    hp: PLAYER_MAX, contactTimer: 0, text: '', pos: 0, spans: [], err: false,
     combo: 0, maxCombo: 0, correct: 0, wrong: 0, totalDmg: 0, elapsed: 0
   };
   var queue = [], lastUnit = '';
-
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function nextUnit() {
     var F = curFloor(), u;
     if (F.type === 'char') {
@@ -1809,67 +1624,45 @@
     } else {
       if (!queue.length) {
         queue = shuffle(F.pool.slice());
-        if (queue.length > 1 && queue[queue.length - 1] === lastUnit) {
-          var t = queue[0]; queue[0] = queue[queue.length - 1]; queue[queue.length - 1] = t;
-        }
+        if (queue.length > 1 && queue[queue.length - 1] === lastUnit) { var t = queue[0]; queue[0] = queue[queue.length - 1]; queue[queue.length - 1] = t; }
       }
       u = queue.pop();
     }
-    lastUnit = u;
-    return u;
+    lastUnit = u; return u;
   }
 
   /* ================= 載入樓層 ================= */
   function loadFloor(n, training, customDeck) {
     var isCustom = !!customDeck;
-    if (!training && !isCustom && !canEnter(n)) return;      // 自由跳關開啟時可進入未解鎖的樓層
+    if (!training && !isCustom && !canEnter(n)) return;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     var F = isCustom ? buildCustomFloor(customDeck) : (training ? buildTraining() : FLOORS[n - 1]);
-    if (!F) return;                                          // 特訓需要至少一個錯字紀錄
-    G.customMode = isCustom;
-    CUSTOM = isCustom ? F : null;
-    activeCustomDeck = isCustom ? customDeck : null;
-    G.training = !!training;
-    TRAIN = training ? F : null;
+    if (!F) return;
+    G.customMode = isCustom; CUSTOM = isCustom ? F : null; activeCustomDeck = isCustom ? customDeck : null;
+    G.training = !!training; TRAIN = training ? F : null;
     G.floor = (training || isCustom) ? 0 : n; G.state = 'ready';
-    G.bossMax = G.bossHp = F.hp;
-    G.bossPos = G.bossVis = 0;
-    G.hp = PLAYER_MAX; G.contactTimer = 0;
+    G.bossMax = G.bossHp = F.hp; G.bossPos = G.bossVis = 0; G.hp = PLAYER_MAX; G.contactTimer = 0;
     G.combo = G.maxCombo = G.correct = G.wrong = G.totalDmg = G.elapsed = 0;
-    G.wrongMap = {};
-    G.rage = false; G.paused = false; G.newRec = [];            // 切換 / 重開關卡：重置狂暴、暫停與本局紀錄
-    renderPause();
-    $('rageText').classList.remove('on');
-    queue = []; lastUnit = '';
-    closeModal();
-    clearEffects();
+    G.wrongMap = {}; G.rage = false; G.paused = false; G.newRec = [];
+    renderPause(); $('rageText').classList.remove('on');
+    queue = []; lastUnit = ''; closeModal(); clearEffects();
 
-    var boss = $('boss');
-    boss.style.setProperty('--bc', F.color);
-    boss.className = 'boss enter';
+    var boss = $('boss'); boss.style.setProperty('--bc', F.color); boss.className = 'boss enter';
     setTimeout(function () { boss.classList.remove('enter'); }, 700);
     $('bossIcon').textContent = F.icon;
     $('bossName').textContent = isCustom ? '自訂 ' + F.name : (training ? '特訓 ' + F.name : 'Lv.' + n + ' ' + F.name);
-    $('player').className = 'player';
-    $('crystal').className = 'crystal';
-    $('warn').classList.remove('on');
-    $('warnText').classList.remove('on');
-
-    $('hpTrail').style.transition = 'none';
-    updateBossBar();
-    void $('hpTrail').offsetWidth;
-    $('hpTrail').style.transition = '';
+    $('player').className = 'player'; $('crystal').className = 'crystal';
+    $('warn').classList.remove('on'); $('warnText').classList.remove('on');
+    $('hpTrail').style.transition = 'none'; updateBossBar(); void $('hpTrail').offsetWidth; $('hpTrail').style.transition = '';
     updateCrystalBar();
 
     $('floorTitle').textContent = isCustom ? '📝 自訂題庫｜' + F.name : (training ? '🎯 弱點特訓場｜專攻：' + F.keysLabel : '第 ' + n + ' 層高塔｜' + F.icon + ' ' + F.name);
     $('floorDesc').textContent = F.theme + '：' + F.desc + '（Boss 血量 ' + F.hp + '）';
     setLog('準備迎戰 ' + F.name + '！');
 
-    G.text = nextUnit(); G.pos = 0; G.err = false;
-    renderUnit();
+    G.text = nextUnit(); G.pos = 0; G.err = false; renderUnit();
 
-    var r = $('ready');
-    r.hidden = false;
+    var r = $('ready'); r.hidden = false;
     r.innerHTML =
       '<h2>' + (isCustom ? '自訂題庫 · ' : (training ? '特訓 · ' : '第 ' + n + ' 層 · ')) + F.icon + ' ' + F.name + '</h2>' +
       '<p>' + F.theme + '｜Boss 血量 ' + F.hp + '</p>' +
@@ -1878,42 +1671,23 @@
       '<div class="hint">也可以按 Enter 開始</div>';
     $('startBtn').addEventListener('click', startBattle);
 
-    layoutBoss();
-    renderTower(); renderHud(); updateKeyboard(); renderSaveState(true, false);
+    layoutBoss(); renderTower(); renderHud(); updateKeyboard(); renderSaveState(true, false);
   }
-  function clearEffects() {
-    Array.prototype.slice.call($('stage').querySelectorAll('.missile, .dmg, .ring')).forEach(function (e) { e.remove(); });
-  }
+  function clearEffects() { Array.prototype.slice.call($('stage').querySelectorAll('.missile, .dmg, .ring')).forEach(function (e) { e.remove(); }); }
   function startBattle() {
     if (G.state !== 'ready') return;
-    G.state = 'playing';
-    startBgm();
-    $('ready').hidden = true;
-    setLog('Boss 出現了！快輸入目標文字擊退它！');
-    updateKeyboard();
+    G.state = 'playing'; startBgm(); $('ready').hidden = true;
+    setLog('Boss 出現了！快輸入目標文字擊退它！'); updateKeyboard();
   }
 
   /* ================= 渲染 ================= */
   function renderUnit() {
-    var F = curFloor();
-    var b = $('target');
-    b.className = 'target t-' + F.type;
-    b.innerHTML = '';
-    G.spans = [];
+    var F = curFloor(), b = $('target'); b.className = 'target t-' + F.type; b.innerHTML = ''; G.spans = [];
     var grp = null;
     for (var i = 0; i < G.text.length; i++) {
-      var ch = G.text.charAt(i);
-      var sp = document.createElement('span');
-      sp.className = 'ch';
-      if (ch === ' ') {
-        sp.classList.add('space'); sp.textContent = '\u00a0';
-        b.appendChild(sp); b.appendChild(document.createElement('wbr'));
-        grp = null;
-      } else {
-        sp.textContent = ch;
-        if (!grp) { grp = document.createElement('span'); grp.className = 'wordgrp'; b.appendChild(grp); }
-        grp.appendChild(sp);
-      }
+      var ch = G.text.charAt(i), sp = document.createElement('span'); sp.className = 'ch';
+      if (ch === ' ') { sp.classList.add('space'); sp.textContent = '\u00a0'; b.appendChild(sp); b.appendChild(document.createElement('wbr')); grp = null; }
+      else { sp.textContent = ch; if (!grp) { grp = document.createElement('span'); grp.className = 'wordgrp'; b.appendChild(grp); } grp.appendChild(sp); }
       G.spans.push(sp);
     }
     updateTarget();
@@ -1921,51 +1695,35 @@
   function updateTarget() {
     for (var i = 0; i < G.spans.length; i++) {
       var cls = 'ch' + (G.text.charAt(i) === ' ' ? ' space' : '');
-      if (i < G.pos) cls += ' done';
-      else if (i === G.pos) cls += ' current' + (G.err ? ' error' : '');
+      if (i < G.pos) cls += ' done'; else if (i === G.pos) cls += ' current' + (G.err ? ' error' : '');
       G.spans[i].className = cls;
     }
     updateKeyboard();
   }
   function updateBossBar() {
     var pct = Math.max(0, G.bossHp / G.bossMax * 100);
-    $('hpFill').style.width = pct + '%';
-    $('hpTrail').style.width = pct + '%';
+    $('hpFill').style.width = pct + '%'; $('hpTrail').style.width = pct + '%';
     $('hpText').textContent = Math.max(0, Math.ceil(G.bossHp)) + ' / ' + G.bossMax;
   }
   function updateCrystalBar() {
-    var pct = Math.max(0, G.hp / PLAYER_MAX * 100);
-    var bar = $('cHpBar');
-    bar.style.width = pct + '%';
-    bar.classList.toggle('low', pct <= 40);
+    var pct = Math.max(0, G.hp / PLAYER_MAX * 100), bar = $('cHpBar');
+    bar.style.width = pct + '%'; bar.classList.toggle('low', pct <= 40);
     $('cHpText').textContent = '水晶 ' + Math.max(0, G.hp) + ' / ' + PLAYER_MAX;
   }
   function renderHud() {
-    var total = G.correct + G.wrong;
-    var acc = total ? G.correct / total * 100 : null;
-    var accEl = $('sAcc');
-    accEl.textContent = acc === null ? '--' : acc.toFixed(1) + '%';
-    accEl.classList.toggle('low', acc !== null && acc < 85);
+    var total = G.correct + G.wrong, acc = total ? G.correct / total * 100 : null, accEl = $('sAcc');
+    accEl.textContent = acc === null ? '--' : acc.toFixed(1) + '%'; accEl.classList.toggle('low', acc !== null && acc < 85);
     $('sDps').textContent = G.elapsed > 0.5 ? Math.round(G.totalDmg / G.elapsed) : 0;
     $('sCombo').textContent = G.combo + ' (最高 ' + G.maxCombo + ')';
     $('sDmg').textContent = Math.round(G.totalDmg);
-    $('distText').textContent = Math.round(G.bossPos) + '%';
-    $('distBar').style.width = G.bossPos + '%';
+    $('distText').textContent = Math.round(G.bossPos) + '%'; $('distBar').style.width = G.bossPos + '%';
   }
   function renderTower() {
-    var t = $('tower');
-    t.innerHTML = '';
+    var t = $('tower'); t.innerHTML = '';
     FLOORS.forEach(function (F, i) {
-      var n = i + 1;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'fl';
-      var cleared = progress.cleared.indexOf(n) !== -1;
-      var locked = !canEnter(n);                                          // 自由跳關開啟時不會鎖定
-      var jump = n > progress.unlocked && !locked && !cleared;            // 未解鎖、未通關，但可以跳關挑戰
-      if (n === G.floor) b.classList.add('current');
-      if (cleared) b.classList.add('cleared');
-      if (jump) b.classList.add('jump');
+      var n = i + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'fl';
+      var cleared = progress.cleared.indexOf(n) !== -1, locked = !canEnter(n), jump = n > progress.unlocked && !locked && !cleared;
+      if (n === G.floor) b.classList.add('current'); if (cleared) b.classList.add('cleared'); if (jump) b.classList.add('jump');
       b.disabled = locked;
       b.title = locked ? '尚未解鎖' : ((jump ? F.name + '（自由跳關）' : F.name) + '｜歷史最佳：' + bestText(n));
       b.innerHTML = '<span class="ic">' + (locked ? '🔒' : F.icon) + '</span><span>' + n + '</span><small>' + (locked ? '鎖定' : (cleared ? '已擊敗' : (jump ? '可跳關' : '開放'))) + '</small>';
@@ -1977,117 +1735,73 @@
   }
   function renderSaveState(ok, flash) {
     var s = $('saveState');
-    s.textContent = ok ? '💾 進度已自動儲存｜最高解鎖：第 ' + progress.unlocked + ' 層 / ' + FLOORS.length : '⚠ 此瀏覽器無法儲存進度';
-    if (flash) {
-      s.classList.add('flash');
-      setTimeout(function () { s.classList.remove('flash'); }, 1200);
-    }
+    var who = currentPlayerName ? '玩家「' + currentPlayerName + '」' : '訪客';
+    s.textContent = ok ? '💾 ' + who + '進度已自動儲存｜最高解鎖：第 ' + progress.unlocked + ' 層 / ' + FLOORS.length : '⚠ 此瀏覽器無法儲存進度';
+    if (flash) { s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 1200); }
   }
   function setLog(msg) { $('log').textContent = msg; }
 
-  /* ================= Boss 位置（橫向軸） ================= */
   function layoutBoss() {
     var st = $('stage'), boss = $('boss');
     var W = st.clientWidth, bw = boss.offsetWidth, homeW = $('home').offsetWidth + 8;
-    var minX = 44;
-    var maxX = Math.max(minX + 10, W - homeW - bw + 12);       // 到達此處＝碰到玩家陣地
+    var minX = 44, maxX = Math.max(minX + 10, W - homeW - bw + 12);
     boss.style.left = (minX + (G.bossVis / 100) * (maxX - minX)) + 'px';
   }
-
-  /* ================= 特效 ================= */
-  function center(el) {
-    var st = $('stage').getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - st.left, y: r.top + r.height / 2 - st.top };
-  }
+  function center(el) { var st = $('stage').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - st.left, y: r.top + r.height / 2 - st.top }; }
   function fireMissile(cls) {
-    var s = center($('player')), e = center($('bossIcon'));
-    var m = document.createElement('div');
-    m.className = 'missile' + (cls ? ' ' + cls : '');
-    m.style.left = s.x + 'px'; m.style.top = s.y + 'px';
+    var s = center($('player')), e = center($('bossIcon')), m = document.createElement('div');
+    m.className = 'missile' + (cls ? ' ' + cls : ''); m.style.left = s.x + 'px'; m.style.top = s.y + 'px';
     $('stage').appendChild(m);
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { m.style.left = e.x + 'px'; m.style.top = e.y + 'px'; });
-    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.style.left = e.x + 'px'; m.style.top = e.y + 'px'; }); });
     setTimeout(function () { m.remove(); }, 320);
   }
   function floatText(target, text, cls) {
-    var p = center($(target));
-    var d = document.createElement('div');
-    d.className = 'dmg ' + (cls || '');
-    d.textContent = text;
-    d.style.left = (p.x + (Math.random() * 50 - 25)) + 'px';
-    d.style.top = (p.y - 24 + (Math.random() * 16 - 8)) + 'px';
-    $('stage').appendChild(d);
-    setTimeout(function () { d.remove(); }, 950);
+    var p = center($(target)), d = document.createElement('div');
+    d.className = 'dmg ' + (cls || ''); d.textContent = text;
+    d.style.left = (p.x + (Math.random() * 50 - 25)) + 'px'; d.style.top = (p.y - 24 + (Math.random() * 16 - 8)) + 'px';
+    $('stage').appendChild(d); setTimeout(function () { d.remove(); }, 950);
   }
   function ringAt(target) {
-    var p = center($(target));
-    var r = document.createElement('div');
-    r.className = 'ring';
-    r.style.left = p.x + 'px'; r.style.top = p.y + 'px';
-    $('stage').appendChild(r);
-    setTimeout(function () { r.remove(); }, 520);
+    var p = center($(target)), r = document.createElement('div');
+    r.className = 'ring'; r.style.left = p.x + 'px'; r.style.top = p.y + 'px';
+    $('stage').appendChild(r); setTimeout(function () { r.remove(); }, 520);
   }
   function retrigger(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-  function shake(big) {
-    var a = $('app');
-    a.classList.remove('shake', 'shake-big'); void a.offsetWidth;
-    a.classList.add(big ? 'shake-big' : 'shake');
-  }
+  function shake(big) { var a = $('app'); a.classList.remove('shake', 'shake-big'); void a.offsetWidth; a.classList.add(big ? 'shake-big' : 'shake'); }
 
-  /* ================= 戰鬥邏輯 ================= */
-  // 第 4～10 層 Boss（特訓靶除外）血量降到一半時狂暴一次：速度 ×1.3
   var RAGE_FROM = 4, RAGE_MULT = 1.3;
   function checkRage() {
-    if (G.rage || G.training || G.customMode || G.floor < RAGE_FROM) return;
-    if (G.bossHp > G.bossMax * 0.5) return;
-    G.rage = true;
-    $('boss').classList.add('rage');
-    $('bossName').textContent = '狂暴 ' + $('bossName').textContent;
-    retrigger($('rageText'), 'on');
-    playSfx('warning');
-    setLog('⚠ Boss 進入狂暴階段，速度提升！');
+    if (G.rage || G.training || G.customMode || G.floor < RAGE_FROM || G.bossHp > G.bossMax * 0.5) return;
+    G.rage = true; $('boss').classList.add('rage'); $('bossName').textContent = '狂暴 ' + $('bossName').textContent;
+    retrigger($('rageText'), 'on'); playSfx('warning'); setLog('⚠ Boss 進入狂暴階段，速度提升！');
   }
   function comboPop(n) {
-    var d = document.createElement('div');
-    d.className = 'combopop';
-    d.textContent = 'COMBO ×' + n + '!';
-    $('stage').appendChild(d);
-    setTimeout(function () { d.remove(); }, 1050);
-    retrigger($('player'), 'cglow');
-    retrigger($('target'), 'cglow');
+    var d = document.createElement('div'); d.className = 'combopop'; d.textContent = 'COMBO ×' + n + '!';
+    $('stage').appendChild(d); setTimeout(function () { d.remove(); }, 1050);
+    retrigger($('player'), 'cglow'); retrigger($('target'), 'cglow');
   }
 
   function onCorrect(k) {
     G.correct++; G.combo++;
     if (G.combo > G.maxCombo) G.maxCombo = G.combo;
-    if (G.combo % 10 === 0) comboPop(G.combo);                  // 連擊里程碑：10、20、30…
-    G.err = false;
-    G.pos++;
-    flashKey(k, 'ok');
+    if (G.combo % 10 === 0) comboPop(G.combo);
+    G.err = false; G.pos++; flashKey(k, 'ok');
 
-    var len = G.text.length;
-    var unitDone = G.pos >= len;
-    var mult = (1 + Math.min(G.combo, 50) * 0.04) * (blind ? BLIND_MULT : 1);   // 連擊加成（最高 ×3），盲打模式再 ×1.2
+    var len = G.text.length, unitDone = G.pos >= len;
+    var mult = (1 + Math.min(G.combo, 50) * 0.04) * (blind ? BLIND_MULT : 1);
     var dmg = Math.round((BASE_DMG + (unitDone ? len * WORD_BONUS : 0)) * mult);
 
-    // 擊退：每字微幅；完成單字再大幅擊退（單字越長退越遠）
-    var kb = KB_SMALL;
-    var bigKb = 0;
+    var kb = KB_SMALL, bigKb = 0;
     if (unitDone) bigKb = len > 1 ? Math.min(4 + len * 0.9, 24) : 1.0;
-    kb += bigKb;
-    G.bossPos = Math.max(0, G.bossPos - kb);
+    kb += bigKb; G.bossPos = Math.max(0, G.bossPos - kb);
 
-    var before = G.bossHp;
-    G.bossHp -= dmg;
-    G.totalDmg += Math.min(dmg, before);
-    var dead = G.bossHp <= 0;
-    if (!dead) checkRage();
+    var before = G.bossHp; G.bossHp -= dmg; G.totalDmg += Math.min(dmg, before);
+    var dead = G.bossHp <= 0; if (!dead) checkRage();
 
     fireMissile(unitDone ? 'big' : '');
     playSfx(unitDone && len > 1 ? 'critical' : 'hit');
-    if (!G.training && !G.customMode && unitDone && len > 1) addCrit();     // 成就：單字爆擊累計
-    if (!G.training && !G.customMode && G.combo >= COMBO_GOAL) unlockAch('speed'); // 成就：連續 30 字未失誤
+    if (!G.training && !G.customMode && unitDone && len > 1) addCrit();
+    if (!G.training && !G.customMode && G.combo >= COMBO_GOAL) unlockAch('speed');
     setTimeout(function () {
       retrigger($('boss'), 'hit');
       floatText('bossIcon', (unitDone ? '爆擊 -' : '-') + dmg, unitDone ? 'crit' : '');
@@ -2099,161 +1813,106 @@
     else setLog('命中！連擊 ' + G.combo + '（傷害 ×' + mult.toFixed(2) + '）');
 
     if (dead) { G.state = 'over'; updateTarget(); renderHud(); win(); return; }
-
-    if (unitDone) {
-      retrigger($('target'), 'flash');
-      G.text = nextUnit(); G.pos = 0;
-      renderUnit();
-    } else {
-      updateTarget();
-    }
+    if (unitDone) { retrigger($('target'), 'flash'); G.text = nextUnit(); G.pos = 0; renderUnit(); }
+    else { updateTarget(); }
   }
-
   function onWrong(k) {
-    G.wrong++; G.combo = 0; G.err = true;
-    flashKey(k, 'bad');
-    playSfx('wrong');
-    updateTarget();
-    shake(false);
-    G.bossPos = Math.min(100, G.bossPos + 2);                  // 打錯字懲罰：Boss 立即前進 2%
-    floatText('bossIcon', '+2% 推進', 'push');
-    setLog('打錯了！Boss 前進 +2%…');
+    G.wrong++; G.combo = 0; G.err = true; flashKey(k, 'bad'); playSfx('wrong');
+    updateTarget(); shake(false); G.bossPos = Math.min(100, G.bossPos + 2);
+    floatText('bossIcon', '+2% 推進', 'push'); setLog('打錯了！Boss 前進 +2%…');
   }
-
   function contactTick() {
-    G.hp = Math.max(0, G.hp - CONTACT_DMG);
-    playSfx('warning');
-    updateCrystalBar();
-    shake(true);
-    retrigger($('player'), 'hurt');
-    floatText('crystal', '-' + CONTACT_DMG, 'pl');
-    setLog('🔥 Boss 正在攻擊水晶！快把它擊退！');
-    if (G.hp <= 0) lose();
+    G.hp = Math.max(0, G.hp - CONTACT_DMG); playSfx('warning'); updateCrystalBar(); shake(true);
+    retrigger($('player'), 'hurt'); floatText('crystal', '-' + CONTACT_DMG, 'pl');
+    setLog('🔥 Boss 正在攻擊水晶！快把它擊退！'); if (G.hp <= 0) lose();
   }
 
   document.addEventListener('keydown', function (e) {
-    var caps = e.getModifierState && e.getModifierState('CapsLock');
-    capsOn = !!caps;
-
-    if (achOpen || weakOpen || customOpen) { if (e.key === 'Escape') { if (customOpen) closeCustom(); else if (achOpen) closeAch(); else closeWeak(); } return; }
-
-    // 中文輸入法：按鍵會變成 Process / isComposing，永遠打不出英文字母
+    var caps = e.getModifierState && e.getModifierState('CapsLock'); capsOn = !!caps;
+    if (playerOpen || achOpen || weakOpen || customOpen) {
+      if (e.key === 'Escape') {
+        if (playerOpen) closePlayerModal();
+        else if (customOpen) closeCustom();
+        else if (achOpen) closeAch();
+        else closeWeak();
+      }
+      return;
+    }
     if (e.isComposing || e.key === 'Process' || e.keyCode === 229) {
       if (G.state === 'playing' || G.state === 'ready') { imeAt = Date.now(); updateHint(); setTimeout(updateHint, 5100); }
       return;
     }
     updateHint();
     if (e.key === 'Escape') { if (G.state === 'playing') { e.preventDefault(); togglePause(); } return; }
-    if (G.paused) return;                                    // 暫停中不接收打字
-
-    if (G.state === 'ready' && !modalOpen) {
-      if (e.key === 'Enter') { e.preventDefault(); startBattle(); }
-      return;
-    }
+    if (G.paused) return;
+    if (G.state === 'ready' && !modalOpen) { if (e.key === 'Enter') { e.preventDefault(); startBattle(); } return; }
     if (G.state !== 'playing') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Backspace') { e.preventDefault(); return; }
     if (e.key.length !== 1) return;
     e.preventDefault();
     if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
-    if (e.repeat) return;                                       // 防止長按連續觸發
+    if (e.repeat) return;
     var tgt = G.text.charAt(G.pos), hit = e.key === tgt;
-    if (!caps) recordKey(tgt, hit);                          // Caps Lock 開啟時字母必錯，不計入統計
+    if (!caps) recordKey(tgt, hit);
     if (hit) onCorrect(e.key); else onWrong(e.key);
     renderHud();
   });
   window.addEventListener('resize', layoutBoss);
 
-  /* ================= 主迴圈 ================= */
   var lastTs = performance.now();
   function loop(ts) {
-    var dt = Math.min((ts - lastTs) / 1000, 0.1);
-    lastTs = ts;
+    var dt = Math.min((ts - lastTs) / 1000, 0.1); lastTs = ts;
     var F = curFloor();
-
-    if (G.state === 'playing' && !G.paused && !achOpen && !weakOpen && !customOpen) {
+    if (G.state === 'playing' && !G.paused && !playerOpen && !achOpen && !weakOpen && !customOpen) {
       G.elapsed += dt;
-      G.bossPos = Math.min(100, G.bossPos + F.speed * (G.rage ? RAGE_MULT : 1) * dt);      // Boss 由左向右推進
+      G.bossPos = Math.min(100, G.bossPos + F.speed * (G.rage ? RAGE_MULT : 1) * dt);
       var contact = G.bossPos >= 100;
-      if (contact) {
-        G.contactTimer += dt;
-        if (G.contactTimer >= 1) { G.contactTimer -= 1; contactTick(); }
-      } else {
-        G.contactTimer = 0;
-      }
+      if (contact) { G.contactTimer += dt; if (G.contactTimer >= 1) { G.contactTimer -= 1; contactTick(); } }
+      else { G.contactTimer = 0; }
       if (G.state === 'playing') {
-        $('warn').classList.toggle('on', contact);
-        $('warnText').classList.toggle('on', contact);
-        $('crystal').classList.toggle('danger', contact);
+        $('warn').classList.toggle('on', contact); $('warnText').classList.toggle('on', contact); $('crystal').classList.toggle('danger', contact);
       }
     }
-    G.bossVis += (G.bossPos - G.bossVis) * Math.min(1, dt * 10); // 擊退平滑動畫
-    layoutBoss();
-    renderHud();
-    requestAnimationFrame(loop);
+    G.bossVis += (G.bossPos - G.bossVis) * Math.min(1, dt * 10);
+    layoutBoss(); renderHud(); requestAnimationFrame(loop);
   }
 
-  /* ================= 勝敗 ================= */
-  function endWarn() {
-    $('warn').classList.remove('on');
-    $('warnText').classList.remove('on');
-    $('crystal').classList.remove('danger');
-  }
+  function endWarn() { $('warn').classList.remove('on'); $('warnText').classList.remove('on'); $('crystal').classList.remove('danger'); }
   function win() {
-    var F = curFloor();
-    endWarn();
-    if (!G.training && !G.customMode) {                      // 特訓與自訂題庫不影響進度與成就
+    var F = curFloor(); endWarn();
+    if (!G.training && !G.customMode) {
       var tot = G.correct + G.wrong;
       G.newRec = updateBest(G.floor, Math.round(G.elapsed * 10) / 10, tot ? G.correct / tot * 100 : 0, G.elapsed > 0.5 ? Math.round(G.totalDmg / G.elapsed) : 0);
       checkWinAchievements();
       if (progress.cleared.indexOf(G.floor) === -1) progress.cleared.push(G.floor);
-      advanceUnlock();                                       // 跳關打贏：只記錄通關，不連帶解鎖跳過的樓層
+      advanceUnlock();
     }
     setLog('🏆 擊敗了 ' + F.name + '！');
-    setTimeout(function () { playSfx('win'); }, 450);          // 稍等爆擊音播完再放勝利音
+    setTimeout(function () { playSfx('win'); }, 450);
     setTimeout(function () { $('boss').classList.add('dead'); }, 230);
-    setTimeout(function () {
-      if (!G.training && !G.customMode) saveProgress();
-      renderTower();
-      showModal(true);
-    }, 1200);
+    setTimeout(function () { if (!G.training && !G.customMode) saveProgress(); renderTower(); showModal(true); }, 1200);
   }
   function lose() {
-    G.state = 'over';
-    var F = curFloor();
-    endWarn();
-    $('player').classList.add('dead');
-    $('crystal').classList.add('dead');
+    G.state = 'over'; var F = curFloor(); endWarn();
+    $('player').classList.add('dead'); $('crystal').classList.add('dead');
     setLog('💀 水晶被 ' + F.name + ' 摧毀了…');
     setTimeout(function () { playSfx('lose'); }, 350);
-    updateKeyboard();
-    setTimeout(function () { showModal(false); }, 800);
+    updateKeyboard(); setTimeout(function () { showModal(false); }, 800);
   }
 
-  /* ================= 彈窗 ================= */
   var modalOpen = false;
   function showModal(victory) {
-    var F = curFloor();
-    var tr = G.training;
-    var cm = G.customMode;
-    var last = !tr && !cm && G.floor >= FLOORS.length;
-    var total = G.correct + G.wrong;
-    var acc = total ? (G.correct / total * 100).toFixed(1) + '%' : '--';
+    var F = curFloor(), tr = G.training, cm = G.customMode, last = !tr && !cm && G.floor >= FLOORS.length;
+    var total = G.correct + G.wrong, acc = total ? (G.correct / total * 100).toFixed(1) + '%' : '--';
     var dps = G.elapsed > 0.5 ? Math.round(G.totalDmg / G.elapsed) : 0;
-    var m = Math.floor(G.elapsed / 60), s = Math.floor(G.elapsed % 60);
-    var time = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-    var box = $('modalBox');
-    box.className = 'box' + (victory ? '' : ' fail');
-    var title = cm ? (victory ? '📝 自訂題庫通關！' : '💀 挑戰失敗')
-      : (tr ? (victory ? '🎯 特訓完成！' : '💀 特訓失敗')
-      : (victory ? (last ? '👑 登頂成功！' : '💥 擊殺通關！') : '💀 挑戰失敗'));
-    var msg = cm
-      ? (victory ? '完成了自訂題組「' + esc(F.name) + '」！可再戰一次或切換其他題庫。' : '水晶被摧毀了，放慢一點，熟悉題組後再挑戰一次吧！')
-      : (tr
-      ? (victory ? '弱點特訓完成！多練幾次，錯誤率就會慢慢下降。' : '水晶被摧毀了，放慢一點，先求準再求快吧！')
-      : (victory
-          ? (last ? '你擊敗了高塔終極魔王，征服了整座高塔！' : '擊敗了 ' + F.name + (G.floor + 1 <= progress.unlocked ? '，已解鎖第 ' + (G.floor + 1) + ' 層！' : '！（自由跳關：未影響解鎖進度）'))
-          : '水晶被摧毀了，穩住節奏、少打錯字再挑戰一次吧！'));
+    var m = Math.floor(G.elapsed / 60), s = Math.floor(G.elapsed % 60), time = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    var box = $('modalBox'); box.className = 'box' + (victory ? '' : ' fail');
+    var title = cm ? (victory ? '📝 自訂題庫通關！' : '💀 挑戰失敗') : (tr ? (victory ? '🎯 特訓完成！' : '💀 特訓失敗') : (victory ? (last ? '👑 登頂成功！' : '💥 擊殺通關！') : '💀 挑戰失敗'));
+    var msg = cm ? (victory ? '完成了自訂題組「' + esc(F.name) + '」！可再戰一次或切換其他題庫。' : '水晶被摧毀了，放慢一點，熟悉題組後再挑戰一次吧！')
+      : (tr ? (victory ? '弱點特訓完成！多練幾次，錯誤率就會慢慢下降。' : '水晶被摧毀了，放慢一點，先求準再求快吧！')
+      : (victory ? (last ? '你擊敗了高塔終極魔王，征服了整座高塔！' : '擊敗了 ' + F.name + (G.floor + 1 <= progress.unlocked ? '，已解鎖第 ' + (G.floor + 1) + ' 層！' : '！（自由跳關：未影響解鎖進度）'))
+      : '水晶被摧毀了，穩住節奏、少打錯字再挑戰一次吧！'));
     box.innerHTML =
       '<h2>' + title + '</h2><p>' + msg + '</p>' +
       '<div class="res">' +
@@ -2265,47 +1924,66 @@
         worstHtml() +
       '</div>' +
       '<div class="btns">' + resultButtons(victory, last, tr, cm) + '</div>';
-    $('modal').hidden = false;
-    modalOpen = true;
-    var nx = $('mNext');
-    if (nx) nx.addEventListener('click', function () { loadFloor(G.floor + 1); });
+    $('modal').hidden = false; modalOpen = true;
+    var nx = $('mNext'); if (nx) nx.addEventListener('click', function () { loadFloor(G.floor + 1); });
     $('mRetry').addEventListener('click', function () { if (cm && activeCustomDeck) loadFloor(0, false, activeCustomDeck); else if (tr) loadFloor(0, true); else loadFloor(G.floor); });
-    var mc = $('mCustom');
-    if (mc) mc.addEventListener('click', function () { closeModal(); openCustom(); });
-    var bk = $('mBack');
-    if (bk) bk.addEventListener('click', function () { loadFloor(progress.unlocked); });
-    var cp = $('mCopy');
-    if (cp) cp.addEventListener('click', function () {
+    var mc = $('mCustom'); if (mc) mc.addEventListener('click', function () { closeModal(); openCustom(); });
+    var bk = $('mBack'); if (bk) bk.addEventListener('click', function () { loadFloor(progress.unlocked); });
+    var cp = $('mCopy'); if (cp) cp.addEventListener('click', function () {
       copyText('橫向進擊高塔 ' + (cm ? '自訂題庫「' + F.name + '」通關' : (tr ? '弱點特訓完成' : '第 ' + G.floor + ' 層通關')) + '｜時間 ' + time + '｜正確率 ' + acc + '｜DPS ' + dps + '｜最高連擊 ' + G.maxCombo + (blind ? '｜盲打模式' : ''), cp);
     });
-    $('mWeak').addEventListener('click', openWeak);
-    $('mClose').addEventListener('click', closeModal);
+    $('mWeak').addEventListener('click', openWeak); $('mClose').addEventListener('click', closeModal);
   }
-  function closeModal() {
-    $('modal').hidden = true;
-    modalOpen = false;
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
+  function closeModal() { $('modal').hidden = true; modalOpen = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
 
-  /* ================= 重置 ================= */
+  /* ================= 事件綁定與啟動 ================= */
+  $('playerBtn').addEventListener('click', openPlayerModal);
+  $('playerClose').addEventListener('click', closePlayerModal);
+  $('playerModal').addEventListener('click', function (e) { if (e.target === this) closePlayerModal(); });
+  $('playerConfirmBtn').addEventListener('click', function () { switchPlayer($('playerNameInput').value, true); });
+  $('playerNameInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); switchPlayer($('playerNameInput').value, true); }
+  });
+
   $('resetBtn').addEventListener('click', function () {
-    if (confirm('確定要重置所有遊戲進度、成就徽章、錯字統計、歷史最佳、盲打模式與自由跳關設定嗎？此動作無法復原（自訂題庫會保留）。')) {
-      progress = { unlocked: 1, cleared: [] };
-      saveProgress();
-      resetAch();
-      resetWeak();
-      resetFree();
-      resetBest();
-      resetBlind();
-      loadFloor(1);
+    var who = currentPlayerName ? '玩家「' + currentPlayerName + '」' : '目前';
+    if (confirm('確定要重置' + who + '的所有遊戲進度、成就徽章、錯字統計、歷史最佳、盲打模式與自由跳關設定嗎？此動作無法復原（自訂題庫會保留）。')) {
+      progress = { unlocked: 1, cleared: [] }; saveProgress();
+      resetAch(); resetWeak(); resetFree(); resetBest(); resetBlind(); loadFloor(1);
     }
   });
 
-  /* ================= 啟動 ================= */
   $('pauseBtn').addEventListener('click', function () { if (G.state === 'playing') togglePause(); $('pauseBtn').blur(); });
   $('resumeBtn').addEventListener('click', function () { setPaused(false); $('resumeBtn').blur(); });
   $('blindBtn').addEventListener('click', toggleBlind);
+
   buildKeyboard();
+
+  // 啟動時自動讀取上次登入的玩家，或預設顯示登入視窗
+  var lastPlayer = '';
+  try { lastPlayer = localStorage.getItem(LAST_PLAYER_KEY) || ''; } catch (e) {}
+  if (lastPlayer) {
+    currentPlayerName = lastPlayer;
+    currentPlayerId = normPlayerId(lastPlayer);
+    progress = loadProgress();
+    ach = loadAch();
+    weak = loadWeak();
+    best = loadBest();
+    customStore = loadCustomStore();
+    try { freeJump = localStorage.getItem(pKey(FREE_KEY)) === '1'; } catch (e) {}
+    try { blind = localStorage.getItem(pKey(BLIND_KEY)) === '1'; } catch (e) {}
+  } else {
+    progress = loadProgress();
+    ach = loadAch();
+    weak = loadWeak();
+    best = loadBest();
+    customStore = loadCustomStore();
+    openPlayerModal();
+  }
+
+  renderPlayerBtn();
+  renderAchBtn();
+  renderFreeBtn();
   renderBlind();
   loadFloor(progress.unlocked);
   requestAnimationFrame(loop);
